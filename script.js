@@ -451,7 +451,17 @@
     const anim = [];
     document.querySelectorAll("canvas[data-viz]").forEach((cv) => {
       const name = cv.dataset.viz;
-      if (FIGS[name]) { const draw = () => FIGS[name](cv, palette(cv)); draw(); redraws.push(draw); }
+      if (FIGS[name]) {
+        // Static figures are drawn when they first come near the viewport, then on every redraw.
+        let seen = false;
+        const draw = () => { if (seen) FIGS[name](cv, palette(cv)); };
+        redraws.push(draw);
+        if (!("IntersectionObserver" in window)) { seen = true; draw(); }
+        else {
+          const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen = true; draw(); io.disconnect(); } }, { rootMargin: "400px 0px" });
+          io.observe(cv);
+        }
+      }
       else if (ANIM[name]) {
         const item = { cv, fn: ANIM[name], t0: performance.now(), on: false, steps: cv.closest("[data-phases]") };
         item.draw = (t) => {

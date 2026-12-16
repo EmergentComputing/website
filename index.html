@@ -4,25 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){var m;try{m=localStorage.getItem("ec-mode");}catch(e){}if(m!=="light"&&m!=="dark"){m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.mode=m;})();</script>
-  <title>Emergent Computing — intelligence and computation should emerge from simple rules</title>
-  <meta name="description" content="Emergent Computing is a research lab studying how computation and intelligence emerge from simple dynamical systems that are evolved rather than designed. Main work: Emergent Models, machine-learning models built from cellular automata.">
+  <title>Emergent Computing — Emergent Models: machine learning from cellular automata</title>
+  <meta name="description" content="Emergent Computing is a research lab studying how computation and intelligence emerge from simple dynamical systems that are evolved rather than designed. Main work: Emergent Models, machine-learning models that compute by running a cellular automaton or another simple dynamical system.">
   <meta name="author" content="Emergent Computing">
   <link rel="canonical" href="https://emergentcomputing.org/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Emergent Computing">
   <meta property="og:url" content="https://emergentcomputing.org/">
-  <meta property="og:title" content="Emergent Computing — intelligence and computation should emerge from simple rules">
-  <meta property="og:description" content="A research lab on emergent and evolutionary computation. Main work: Emergent Models, learning models made of cellular automata and other simple dynamical systems.">
-  <meta property="og:image" content="https://emergentcomputing.org/images/logo.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:title" content="Emergent Computing — Emergent Models: machine learning from cellular automata">
+  <meta property="og:description" content="Emergent Computing is a research lab studying how computation and intelligence emerge from simple dynamical systems that are evolved rather than designed. Main work: Emergent Models, machine-learning models that compute by running a cellular automaton or another simple dynamical system.">
+  <meta property="og:image" content="https://emergentcomputing.org/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" href="images/logo.png">
   <link rel="apple-touch-icon" href="images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;1,400&amp;text=%28%29%2B%2C.%2F0123456789%3A%3DABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5Dabcdefghijklmnopqrstuvwxyz%7B%7D%CF%80%E2%84%95%E2%89%A4%E2%8B%85&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;1,400&amp;text=%28%29%2A%2B%2C.%2F0123456789%3A%3DABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5Dabcdefghijklmnopqrstuvwxyz%7B%7D%CC%84%CE%A9%CF%80%E2%84%95%E2%86%90%E2%87%80%E2%88%92%E2%89%A4%E2%8B%85&amp;display=swap">
   <link rel="stylesheet" href="style.css">
 
   <script type="application/ld+json">
@@ -128,10 +130,10 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html"><img src="images/logo.png" alt="" width="30" height="30">Emergent Computing</a>
+      <a class="brand" href="./"><img src="images/logo.png" alt="" width="30" height="30">Emergent Computing</a>
       <nav class="nav" aria-label="Main">
         <a href="#emergent-models">Emergent Models</a>
-        <a href="research/index.html">Research</a>
+        <a href="research/">Research</a>
         <a href="#publications">Publications</a>
         <a href="#code">Code</a>
         <a href="#people">People</a>
@@ -145,16 +147,15 @@
     <section class="hero" data-ca>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="kicker">Emergent Computing · research lab</p>
           <h1>Intelligence and computation should <em>emerge</em> from simple rules</h1>
           <p class="lede">We study how computation and intelligence emerge from simple dynamical systems, rather than from large, hand-designed architectures. Algorithms and models should be evolved, not designed. At most, a minimal core is designed and the rest is evolved. In nature, intelligence arose through evolution, from simple physical rules. Can the same happen in computation?</p>
           <a class="main-work" href="#emergent-models">
             <span class="main-work-label">Our main work</span>
-            <span class="main-work-title">Emergent Models →</span>
+            <span class="main-work-title">Emergent Models</span>
             <span class="main-work-desc">Machine-learning models made of cellular automata and other simple dynamical systems.</span>
           </a>
           <div class="cta">
-            <a class="btn btn-ghost" href="research/index.html">Research</a>
+            <a class="btn btn-ghost" href="research/">Research</a>
             <a class="btn btn-ghost" href="#publications">Papers</a>
             <a class="btn" href="https://discord.gg/srwdnJgEMH">Join our Discord →</a>
           </div>
@@ -197,11 +198,10 @@
 
     <section class="section" id="emergent-models">
       <div class="wrap">
-        <p class="kicker">Our main work</p>
         <h2>Emergent Models</h2>
         <div class="intro">
-          <p>An Emergent Model is a machine-learning model built from a simple dynamical system, such as a cellular automaton. Complex computation emerges from iterating a simple local function over a hidden state many times. The state itself decides when the computation stops: a halting function reads it at every step, so the number of steps adapts to the input (adaptive computation time).</p>
-          <p><b>EM43</b> is a particular instance, built from a one-dimensional cellular automaton with 4 cell states. The figure shows it computing 2x for x = 9.</p>
+          <p>An Emergent Model is a machine-learning model that computes by running a simple dynamical system, such as a cellular automaton: a row or grid of cells, all updated by the same local rule. The input is written into the cells, the rule is applied step after step to this hidden state, and a halting function reads the state after every step to decide when to stop. The number of steps therefore adapts to the input (adaptive computation time).</p>
+          <p><b>EM43</b> is one instance: a one-dimensional cellular automaton with 4 cell values. The figure shows it computing 2x for x = 9.</p>
         </div>
 
         <div class="em-how" data-phases>
@@ -210,34 +210,39 @@
             <figcaption>EM43 computing 2x for x = 9, one row per time step.</figcaption>
           </figure>
           <ol class="em-steps">
-            <li data-phase="1"><h3>Encode</h3><p class="formula"><i>s</i><sub>0</sub> = <i>p</i> <svg class="op" viewBox="0 0 10 10" role="img" aria-label="⊕"><circle cx="5" cy="5" r="4.3"/><path d="M5 0.7v8.6M0.7 5h8.6"/></svg> <i>E</i>(<i>x</i>)</p><p>The input is written into the initial state next to a learned pattern, the <i>program</i> p. In EM43, x is a red cell placed x cells right of the origin (green line).</p></li>
-            <li data-phase="2"><h3>Iterate</h3><p class="formula"><i>s</i><sub><i>t</i>+1</sub> = <i class="fn">f</i>(<i>s</i><sub><i>t</i></sub>)</p><p>A fixed local rule updates every cell from itself and its two neighbours, all cells at once. EM43's rule is a lookup table over the 64 possible neighbourhoods of a 4-state cell.</p></li>
-            <li data-phase="3"><h3>Halt</h3><p class="formula"><i>T</i> = min{<i>t</i> : <i>H</i>(<i>s</i><sub><i>t</i></sub>) = 1}</p><p>The run stops at the first step where a condition on the whole state holds, so larger inputs can take more steps. EM43 stops when blue cells are at least half of the non-blank cells.</p></li>
-            <li data-phase="4"><h3>Decode</h3><p class="formula"><i>y</i> = <i>D</i>(<i>s</i><sub><i>T</i></sub>)</p><p>The output is read from the final state. In EM43, y is the distance of the rightmost red cell from the origin.</p></li>
+            <li data-phase="1"><h3>Encode</h3><p>The input is written into the initial state, next to a learned pattern called the <i>program</i>. In EM43, x is a red cell placed x cells right of the origin (green line).</p><p class="formula"><i>s</i><sub>0</sub> = <i>p</i> <svg class="op" viewBox="0 0 10 10" role="img" aria-label="⊕"><circle cx="5" cy="5" r="4.3"/><path d="M5 0.7v8.6M0.7 5h8.6"/></svg> <i>E</i>(<i>x</i>)</p></li>
+            <li data-phase="2"><h3>Iterate</h3><p>One fixed local rule updates every cell from itself and its two neighbours, all cells at once, again and again. In EM43 the rule is a lookup table over the 64 possible neighbourhoods.</p><p class="formula"><i>s</i><sub><i>t</i>+1</sub> = <i class="fn">f</i>(<i>s</i><sub><i>t</i></sub>)</p></li>
+            <li data-phase="3"><h3>Halt</h3><p>After every step, a condition on the whole state decides whether to stop, so larger inputs can take more steps. EM43 stops when blue cells are at least half of the non-blank cells.</p><p class="formula"><i>T</i> = min{<i>t</i> : <i>H</i>(<i>s</i><sub><i>t</i></sub>) = 1}</p></li>
+            <li data-phase="4"><h3>Decode</h3><p>The output is read from the final state. In EM43, y is the distance of the rightmost red cell from the origin.</p><p class="formula"><i>y</i> = <i>D</i>(<i>s</i><sub><i>T</i></sub>)</p></li>
           </ol>
         </div>
-        <p class="training-note"><b>Training.</b> In EM43, a genetic algorithm searches for the program, a finite portion of the initial state, and optionally the rule. Only the decoded output is scored; the dynamics in between are never supervised.</p>
+        <p class="training-note"><b>Training.</b> In EM43, a genetic algorithm searches for the program, a finite portion of the initial state, and optionally the rule. Only the decoded output is scored; the steps in between are never supervised.</p>
 
         <div class="em-block">
           <div>
             <h3>Why iterate</h3>
-            <p>A feed-forward network has fixed depth: it does the same amount of computation for every input. Trained on <span class="m">sin <i>x</i></span> over <span class="m">[0, 4π]</span>, it fits the data and fails outside it (red). This is a limit of the architecture, not of training: fixed-depth networks with common activations cannot approximate functions such as <span class="m">e<sup><i>x</i></sup></span> or <span class="m">sin <i>x</i></span> on an unbounded domain, so they can only interpolate the training data (<a href="https://doi.org/10.1016/j.neunet.2024.106181">van Nuland, 2024</a>). A recurrent model can instead learn a procedure that generates the function, and extrapolate over open ranges (blue). Under suitable conditions recurrent networks are Turing complete (<a href="https://doi.org/10.1006/jcss.1995.1013">Siegelmann and Sontag, 1995</a>), so a model exists for every computable function on an unbounded domain.</p>
-            <p>Recurrence is therefore a basic requirement for models that must generalise over open ranges. An Emergent Model keeps iterating until a halting signal: variable-depth computation is its default mode.</p>
+            <p>A feed-forward network has fixed depth: it does the same amount of computation for every input. Trained on <span class="m">sin <i>x</i></span> over <span class="m">[0, 4π]</span>, it fits the data and fails outside it (red).</p>
+            <p>This is a limit of the architecture, not of training. Fixed-depth networks with common activation functions cannot approximate functions such as <span class="m">e<sup><i>x</i></sup></span> or <span class="m">sin <i>x</i></span> on an unbounded domain, so they can only interpolate the training data (<a href="https://doi.org/10.1016/j.neunet.2024.106181">van Nuland, 2024</a>).</p>
+            <p>A looped model applies one rule an input-dependent number of times. It can learn a procedure that generates the function, and so extrapolate over open ranges (blue). Under suitable conditions, recurrent networks are Turing complete, able to compute every computable function (<a href="https://doi.org/10.1006/jcss.1995.1013">Siegelmann and Sontag, 1995</a>).</p>
+            <p>Iteration is therefore a basic requirement for models that must generalise over open ranges. An Emergent Model keeps iterating until its halting condition holds: variable-depth computation is its default.</p>
           </div>
           <figure class="em-fig">
             <canvas data-viz="sine" role="img" aria-label="A sigmoid network trained on sin x fits the training range and diverges outside it; a looped model matches sin x everywhere"></canvas>
-            <figcaption>Red: sigmoid MLP (1–32–32–1) trained on sin x for 0 ≤ x ≤ 4π. Blue: a looped model. Dashed: sin x.</figcaption>
+            <figcaption>Red: a sigmoid network with two hidden layers of 32 units, trained on sin x for 0 ≤ x ≤ 4π. Blue: a looped model. Dashed: sin x.</figcaption>
           </figure>
         </div>
 
         <div class="em-result">
           <h3>EM43: a model that generalises simple arithmetic from tiny datasets</h3>
           <dl class="facts">
-            <div><dt>parameters</dt><dd>70 · 140 bits</dd></div>
+            <div><dt>parameters</dt><dd>70 (140 bits)</dd></div>
             <div><dt>trained on</dt><dd><span class="m"><i>x</i> ≤ 30</span></dd></div>
             <div><dt>exact on every input</dt><dd><span class="m"><i>x</i> ≤ 1000</span></dd></div>
           </dl>
-          <p>EM43 learned <span class="m"><i>x</i> + 1</span>, <span class="m">2<i>x</i></span>, <span class="m"><i>x</i> mod 4</span>, <span class="m">round(<i>x</i>/3)</span> and <span class="m"><i>x</i>⋅(1 + <i>x</i> mod 2)</span>. We observed no error on any input tested: every <span class="m"><i>x</i></span> up to 1000, and sample inputs between 10 000 and 50 000. <span class="m"><i>x</i> mod 4</span> is a discrete sine: it repeats 0, 1, 2, 3 forever. <span class="m"><i>x</i>⋅(1 + <i>x</i> mod 2)</span> is a discrete sine with growing amplitude. Like <span class="m">sin <i>x</i></span> above, neither can be represented by a fixed-depth feed-forward network on all of <span class="m">ℕ</span>. The models that work show a regular space-time geometry that scales with the input instead of changing: below, the same <span class="m"><i>x</i> mod 4</span> model at three input sizes. The paper calls this <i>geometric grokking</i>. Two-input multiplication <span class="m"><i>a</i>⋅<i>b</i></span> was not learned.</p>
+          <p>EM43 learned <span class="m"><i>x</i> + 1</span>, <span class="m">2<i>x</i></span>, <span class="m"><i>x</i> mod 4</span>, <span class="m">round(<i>x</i>/3)</span> and <span class="m"><i>x</i>⋅(1 + <i>x</i> mod 2)</span>, in every training run. We observed no error on any input tested: every <span class="m"><i>x</i></span> up to 1000, and sample inputs between 10 000 and 50 000.</p>
+          <p><span class="m"><i>x</i> mod 4</span> is a discrete sine: it repeats 0, 1, 2, 3 forever. <span class="m"><i>x</i>⋅(1 + <i>x</i> mod 2)</span> is a discrete sine with growing amplitude. Like <span class="m">sin <i>x</i></span> above, neither can be represented by a fixed-depth feed-forward network on all of <span class="m">ℕ</span>.</p>
+          <p>The models that work show a regular space-time geometry that scales with the input instead of changing. Below, the same <span class="m"><i>x</i> mod 4</span> model at three input sizes. The paper calls this <i>geometric grokking</i>.</p>
+          <p>Two-input multiplication <span class="m"><i>a</i>⋅<i>b</i></span> was not learned.</p>
           <div class="multiples">
             <div><canvas data-viz="em43" data-task="mod4" data-x="15" role="img" aria-label="EM43 computing 15 mod 4"></canvas><p class="fig-cap">x = 15 → 3 · in the training range</p></div>
             <div><canvas data-viz="em43" data-task="mod4" data-x="47" role="img" aria-label="EM43 computing 47 mod 4"></canvas><p class="fig-cap">x = 47 → 3 · outside</p></div>
@@ -246,6 +251,7 @@
         </div>
 
         <h3 class="sub">Other substrates in the paper</h3>
+        <p class="sub-intro">A substrate is the dynamical system a model runs on. The paper also tests a fixed-rule automaton and two automata with continuous values.</p>
         <div class="cards">
           <article class="card">
             <canvas data-viz="gol" data-xs="2,5,9" role="img" aria-label="Game of Life board running the learned x + 2 program for x = 2, 5 and 9"></canvas>
@@ -268,12 +274,12 @@
         </div>
 
         <div class="em-theory">
-          <p><b>Theory.</b> Some Emergent Models are <i>latent-universal</i>: with the rule, halting condition and interface fixed, every computable function is computed by some finite program. The solutions are guaranteed to exist in the search space; the theorem says nothing about how hard they are to find.</p>
+          <p><b>Theory.</b> Some Emergent Models are <i>latent-universal</i>: with the rule, the halting condition and the interface fixed, every computable function is computed by some finite program. This guarantees that solutions exist in the search space; it says nothing about how hard they are to find.</p>
           <div class="link-row">
             <a href="https://arxiv.org/abs/2608.14019">Paper · arXiv 2608.14019</a>
             <a href="https://doi.org/10.1162/ISAL.a.953">ALIFE 2026 · MIT Press</a>
             <a href="https://emergentcomputing.github.io/em-paper/">Code and live demos</a>
-            <a href="research/emergent-models.html">Full description →</a>
+            <a href="research/emergent-models.html">Full article</a>
           </div>
         </div>
       </div>
@@ -281,15 +287,14 @@
 
     <section class="section" id="research">
       <div class="wrap">
-        <p class="kicker">Research</p>
-        <h2>Emergent and evolutionary computation</h2>
-        <p class="intro">Emergent Models are our main line of work, not the only one. More broadly we study how small rules, search and selection produce programs that generalise. Pinned posts describe each line; notes, hypotheses and results follow.</p>
+        <h2>Research</h2>
+        <p class="intro">Besides Emergent Models, we study how small rules, search and selection produce programs that generalise. Pinned articles describe each line of work; dated posts follow.</p>
         <div class="pins">
           <a class="pin" href="research/emergent-models.html" style="--accent:var(--c-em)">
             <canvas data-viz="em43" data-task="mod4" data-x="70" role="img" aria-label="EM43 computing 70 mod 4"></canvas>
             <span class="status pub">Published</span>
             <h3>Emergent Models</h3>
-            <p>Framework, latent-universality theorem, and experiments on discrete and continuous substrates: EM43, Game of Life, CEM1D, CEM2D.</p>
+            <p>Machine-learning models that compute by running a simple dynamical system. The model, the latent-universality theorem, and experiments on EM43, the Game of Life and continuous lattices.</p>
           </a>
           <a class="pin" href="research/lu-machines.html" style="--accent:var(--c-lutm)">
             <canvas data-viz="lutm" role="img" aria-label="LUTM-6 program head and data tape over time"></canvas>
@@ -305,18 +310,17 @@
           </a>
         </div>
         <ul class="items posts">
-          <li><span class="meta"><time datetime="2026-10-27">2026-10-27</time> · direction</span><a class="name" href="research/reasoning-models.html">Iteration and reasoning: looped transformers, ACT and Emergent Models</a><p class="desc">What looped and adaptive-time models have in common with Emergent Models, and four hypotheses we want to test.</p></li>
-          <li><span class="meta"><time datetime="2026-10-27">2026-10-27</time> · direction</span><a class="name" href="research/parallel-hardware.html">Local rules on parallel hardware</a><p class="desc">Search on GPUs, cellular arithmetic, and the limit that locality puts on latency.</p></li>
-          <li><span class="meta"><time datetime="2026-10-26">2026-10-26</time> · note</span><a class="name" href="research/emergent-models-what-the-paper-shows.html">What the Emergent Models paper shows, and what it does not</a><p class="desc">The claims, the evidence behind each, and the open problems.</p></li>
+          <li><span class="meta"><time datetime="2026-10-27">27 October 2026</time><span>Direction</span></span><a class="name" href="research/reasoning-models.html">Iteration and reasoning: looped transformers, adaptive computation time and Emergent Models</a><p class="desc">What looped and adaptive-time models have in common with Emergent Models, and four hypotheses we want to test.</p></li>
+          <li><span class="meta"><time datetime="2026-10-27">27 October 2026</time><span>Direction</span></span><a class="name" href="research/parallel-hardware.html">Local rules on parallel hardware</a><p class="desc">Search on GPUs, cellular hardware for arithmetic, and the limit that locality puts on latency.</p></li>
+          <li><span class="meta"><time datetime="2026-10-26">26 October 2026</time><span>Note</span></span><a class="name" href="research/emergent-models-what-the-paper-shows.html">What the Emergent Models paper shows, and what it does not</a><p class="desc">The claims, the evidence behind each, and what remains open.</p></li>
         </ul>
-        <p class="more"><a href="research/index.html">All research →</a> · <a href="research/applied-research.html">Applied research and collaborations</a></p>
+        <p class="more"><a href="research/">All research</a><a href="research/glossary.html">Glossary</a><a href="research/applied-research.html">Applied research and collaborations</a></p>
       </div>
     </section>
 
     <section class="section" id="publications">
       <div class="wrap">
-        <p class="kicker">Publications</p>
-        <h2>Papers</h2>
+        <h2>Publications</h2>
         <ol class="pubs">
           <li class="paper-entry" id="pub-alife2026">
             <div class="pub-venue"><b>ALIFE 2026</b><br>Proceedings, MIT Press<br>Oral, 18 Aug 2026</div>
@@ -367,14 +371,13 @@
             </div>
           </li>
         </ol>
-        <p class="muted small" style="margin-top:18px">This work is supported by the Wolfram Institute and by ResearchHub.</p>
+        <p class="muted small mt-18">This work is supported by the Wolfram Institute and by ResearchHub.</p>
       </div>
     </section>
 
     <section class="section" id="code">
       <div class="wrap">
-        <p class="kicker">Code and demos</p>
-        <h2>Open code</h2>
+        <h2>Code and demos</h2>
         <p class="intro">All code is public. Demos run in the browser.</p>
         <ul class="items">
           <li><span class="name">EM43</span><p class="desc">1D, 4-state cellular automaton learning integer functions by evolutionary search.</p><span class="links"><a href="https://github.com/EmergentComputing/exp-em43">code</a><a href="https://emergentcomputing.github.io/em43demo/">demo</a></span></li>
@@ -391,8 +394,7 @@
     </section>
     <section class="section" id="people">
       <div class="wrap">
-        <p class="kicker">People</p>
-        <h2>Who we are</h2>
+        <h2>People</h2>
         <!-- Profile links: add one <li><a href="URL">Name of site</a></li> per link
              (Google Scholar, LinkedIn, ORCID, GitHub, personal website). -->
         <div class="people">
@@ -462,10 +464,9 @@
     </section>
     <section class="section" id="contact">
       <div class="wrap">
-        <p class="kicker">Contact</p>
-        <h2>Get in touch</h2>
+        <h2>Contact</h2>
         <p class="intro">For questions about the work, collaborations, or attempts to reproduce or refute our results.</p>
-        <div class="contact-links cta" style="margin-top:0">
+        <div class="contact-links cta">
           <a class="btn" href="mailto:info@emergentcomputing.org">info@emergentcomputing.org</a>
           <a class="btn btn-ghost" href="https://discord.gg/srwdnJgEMH">Discord</a>
           <a class="btn btn-ghost" href="https://forms.gle/pudKF3cfSw9M4fgT7">Email updates</a>
@@ -477,16 +478,17 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="brand" href="index.html"><img src="images/logo.png" alt="" width="26" height="26">Emergent Computing</a>
+      <a class="brand" href="./"><img src="images/logo.png" alt="" width="26" height="26">Emergent Computing</a>
       <nav aria-label="Footer">
         <a href="#emergent-models">Emergent Models</a>
-        <a href="research/index.html">Research</a>
+        <a href="research/">Research</a>
+        <a href="research/glossary.html">Glossary</a>
         <a href="#publications">Publications</a>
         <a href="https://github.com/EmergentComputing">GitHub</a>
         <a href="https://discord.gg/srwdnJgEMH">Discord</a>
         <a href="mailto:info@emergentcomputing.org">info@emergentcomputing.org</a>
       </nav>
-      <p>© <span data-year>2026</span> Emergent Computing · No cookies, no analytics.</p>
+      <p>© <span data-year>2026</span> Emergent Computing. No cookies, no analytics.</p>
     </div>
   </footer>
 

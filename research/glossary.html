@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var m;try{m=localStorage.getItem("ec-mode");}catch(e){}if(m!=="light"&&m!=="dark"){m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.mode=m;})();</script>
+  <title>Glossary — Emergent Computing</title>
+  <meta name="description" content="Short definitions of the terms used on emergentcomputing.org: Emergent Model, substrate, program, rule, halting condition, latent universality, EM43 and others.">
+  <meta name="author" content="Emergent Computing">
+  <link rel="canonical" href="https://emergentcomputing.org/research/glossary.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Emergent Computing">
+  <meta property="og:url" content="https://emergentcomputing.org/research/glossary.html">
+  <meta property="og:title" content="Glossary">
+  <meta property="og:description" content="Short definitions of the terms used on emergentcomputing.org: Emergent Model, substrate, program, rule, halting condition, latent universality, EM43 and others.">
+  <meta property="og:image" content="https://emergentcomputing.org/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta property="article:modified_time" content="2026-12-16">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;1,400&amp;text=%28%29%2A%2B%2C.%2F0123456789%3A%3DABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5Dabcdefghijklmnopqrstuvwxyz%7B%7D%CC%84%CE%A9%CF%80%E2%84%95%E2%86%90%E2%87%80%E2%88%92%E2%89%A4%E2%8B%85&amp;display=swap">
+  <link rel="stylesheet" href="../style.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Glossary of terms used at Emergent Computing",
+  "description": "Short definitions of the terms used on emergentcomputing.org: Emergent Model, substrate, program, rule, halting condition, latent universality, EM43 and others.",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "url": "https://emergentcomputing.org/research/glossary.html",
+  "mainEntityOfPage": "https://emergentcomputing.org/research/glossary.html",
+  "image": "https://emergentcomputing.org/images/og.png",
+  "author": {
+    "@type": "ResearchOrganization",
+    "@id": "https://emergentcomputing.org/#organization",
+    "name": "Emergent Computing"
+  },
+  "publisher": {
+    "@id": "https://emergentcomputing.org/#organization"
+  },
+  "isPartOf": {
+    "@id": "https://emergentcomputing.org/research/#blog"
+  },
+  "about": [
+    "Emergent Models",
+    "Glossary"
+  ],
+  "inLanguage": "en"
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../images/logo.png" alt="" width="30" height="30">Emergent Computing</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#emergent-models">Emergent Models</a>
+        <a href="./" aria-current="page">Research</a>
+        <a href="../#publications">Publications</a>
+        <a href="../#code">Code</a>
+        <a href="../#people">People</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+      <button class="mode-toggle" type="button" data-mode-toggle aria-label="Switch colour mode"><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg><svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <article class="post">
+        <header class="post-head">
+          <p class="kicker"><a href="./">Research</a></p>
+          <h1>Glossary</h1>
+          <p class="lede">Short definitions of the terms used on this site, in the order a reader meets them.</p>
+          <p class="post-meta"><span class="status hyp">Reference</span><span>Reference</span><span><time datetime="2026-12-16">16 December 2026</time></span><span>4 min read</span></p>
+        </header>
+
+        <aside class="key" aria-label="In short">
+          <p class="key-label">In short</p>
+          <ul>
+          <li>An <b>Emergent Model</b> computes by running a simple dynamical system: write the input into its state, apply a fixed rule until it halts, read the output.</li>
+          <li>The <b>program</b> is the learned part of the initial state; the <b>rule</b> and the <b>interface</b> stay fixed while the model runs.</li>
+          </ul>
+        </aside>
+
+        <nav class="toc" aria-label="On this page">
+          <a href="#terms">Terms</a>
+        </nav>
+
+        <section class="post-section" id="terms">
+          <div class="prose">
+            <h2>Terms</h2>
+            <dl class="glossary">
+              <dt id="emergent-model">Emergent Model</dt>
+              <dd>A machine-learning model that computes by running a simple dynamical system. The input is written into its state, a fixed rule is applied until a halting condition holds, and the output is read from the final state. See <a href="emergent-models.html#model">The model</a>.</dd>
+              <dt id="substrate">Substrate</dt>
+              <dd>The dynamical system an Emergent Model runs on, for example a one-dimensional cellular automaton, the Game of Life, or a grid of real-valued cells.</dd>
+              <dt id="cellular-automaton">Cellular automaton</dt>
+              <dd>A row or grid of cells, each holding a value from a small set. At every step, all cells update at once, each from its own value and those of its neighbours, by the same rule.</dd>
+              <dt id="state">State</dt>
+              <dd>The values of all cells at one moment. It holds the program, the input, and all intermediate results.</dd>
+              <dt id="rule">Rule (update rule)</dt>
+              <dd>The function that maps one state to the next. A rule is <i>local</i> if the new value of each cell depends only on the cell and its neighbours.</dd>
+              <dt id="program">Program</dt>
+              <dd>The learned part of the initial state. Changing the program changes which function the model computes, without changing the rule.</dd>
+              <dt id="interface">Interface (encoder, decoder)</dt>
+              <dd>The fixed convention for writing the input into the state (encoder) and reading the output from the final state (decoder).</dd>
+              <dt id="halting">Halting condition</dt>
+              <dd>A test on the state, applied after every step. The run stops at the first step where it holds, so the number of steps depends on the input.</dd>
+              <dt id="act">Adaptive computation time</dt>
+              <dd>Computation in which the number of steps depends on the input. In Emergent Models it follows from the halting condition; in neural networks it is usually a learned halting unit (Graves, 2016).</dd>
+              <dt id="fixed-depth">Fixed-depth network</dt>
+              <dd>A network, such as a feed-forward network, that applies the same number of operations to every input.</dd>
+              <dt id="looped-model">Looped model</dt>
+              <dd>A model that applies the same update many times, with the number of applications set by the input or by a halting signal. Emergent Models, looped transformers and recurrent networks are looped models.</dd>
+              <dt id="extrapolation">Interpolation and extrapolation</dt>
+              <dd>Interpolation: correct answers on inputs inside the range seen in training. Extrapolation: correct answers outside it, for example on larger numbers or longer strings.</dd>
+              <dt id="ga">Genetic algorithm</dt>
+              <dd>A search method that keeps a population of candidates, scores them, and builds the next population from the best by mutation and recombination. It needs no gradients.</dd>
+              <dt id="soft-hard">Soft and hard parameters</dt>
+              <dd>Soft parameters are the program: they live in the state and can change while the model runs. Hard parameters are the rule, the halting condition and the interface: they can be optimised in training but stay fixed while the model runs.</dd>
+              <dt id="retention">Retention</dt>
+              <dd>For a stream of inputs, passing the final state of one prediction on as the program of the next, so that the model keeps a memory.</dd>
+              <dt id="turing-complete">Turing complete</dt>
+              <dd>Able to compute every function that a computer can compute, given enough memory and time.</dd>
+              <dt id="latent-universality">Latent universality</dt>
+              <dd>The property of an Emergent Model whose rule and interface are fixed, and in which every computable function is computed by some finite program. It guarantees that solutions exist; it says nothing about how hard they are to find. See <a href="emergent-models.html#universality">Latent universality</a>.</dd>
+              <dt id="global-expressivity">Global expressivity</dt>
+              <dd>The set of functions a family of models can represent on their whole input domain, not only on a bounded range.</dd>
+              <dt id="geometric-grokking">Geometric grokking</dt>
+              <dd>Exact computation that appears as a regular pattern in the space-time diagram and keeps its shape as the input grows. Term from the Emergent Models paper.</dd>
+              <dt id="space-time">Space-time diagram</dt>
+              <dd>A picture of a run of a one-dimensional automaton: each row is the state at one step, and time runs downward.</dd>
+              <dt id="em43">EM43</dt>
+              <dd>An Emergent Model built on a one-dimensional cellular automaton with 4 cell values and a learned rule; 70 parameters (140 bits). See <a href="emergent-models.html#em43">EM43</a>.</dd>
+              <dt id="gol-em">GoL-EM</dt>
+              <dd>An Emergent Model built on Conway's Game of Life with the rule fixed; only the positions of a few gliders are searched. See <a href="emergent-models.html#gol">Game of Life</a>.</dd>
+              <dt id="cem">CEM1D, CEM2D</dt>
+              <dd>Emergent Models with continuous (real-valued) cells: a one-dimensional lattice (CEM1D) and a two-dimensional grid with a fast and a slow field (CEM2D). See <a href="emergent-models.html#continuous">Continuous substrates</a>.</dd>
+              <dt id="meta-score">Meta-score</dt>
+              <dd>The score on the adaptive Meta-Life task: (food − poison) / (food + poison). 0 means no adaptation to the current phase, 1 perfect adaptation.</dd>
+              <dt id="lu-machines">LUTM-1, LUTM-6, LU-A</dt>
+              <dd>Small machines with a fixed rule and a fixed interface, where only the program changes between tasks. See <a href="lu-machines.html">Latent-universal machines</a>.</dd>
+              <dt id="nca">Neural cellular automaton</dt>
+              <dd>A cellular automaton whose rule is a small neural network applied to every cell, usually trained by gradient descent.</dd>
+              <dt id="ncpu-em">NCPU-EM</dt>
+              <dd>Neural cellular automata with one rule shared by all tasks and a learned program per task. See <a href="ncpu-em.html">NCPU-EM</a>.</dd>
+            </dl>
+          </div>
+        </section>
+
+        <footer class="post-foot">
+          <p><b>Related:</b> <a href="emergent-models.html">Emergent Models</a> · <a href="./">All research</a></p>
+          <p>Terms are defined in the <a href="glossary.html">glossary</a>. Questions and corrections: <a href="mailto:info@emergentcomputing.org">info@emergentcomputing.org</a>.</p>
+        </footer>
+      </article>
+      <nav class="post-nav" aria-label="Post navigation">
+        <a href="./">Back to all research</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../images/logo.png" alt="" width="26" height="26">Emergent Computing</a>
+      <nav aria-label="Footer">
+        <a href="../#emergent-models">Emergent Models</a>
+        <a href="./">Research</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="../#publications">Publications</a>
+        <a href="https://github.com/EmergentComputing">GitHub</a>
+        <a href="https://discord.gg/srwdnJgEMH">Discord</a>
+        <a href="mailto:info@emergentcomputing.org">info@emergentcomputing.org</a>
+      </nav>
+      <p>© <span data-year>2026</span> Emergent Computing. No cookies, no analytics.</p>
+    </div>
+  </footer>
+
+  <script src="../viz.js"></script>
+  <script src="../script.js"></script>
+</body>
+</html>

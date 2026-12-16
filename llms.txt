@@ -11,7 +11,7 @@
 - An Emergent Model (EM) is a tuple M = (S, f, H, E, D, ⊕): state space, transition rule (usually local), halting condition, encoder, decoder, and an operator combining a program p with the encoded input. Prediction: y = D(f^T(p ⊕ E(x))), with T the first step at which H fires.
 - Training searches mainly over the initial state (the program), optionally the rule and interface, with genetic algorithms.
 - Latent universality (theorem): some EMs with fixed rule, halting condition and interface compute every partial computable function on binary strings by varying only a finite program. Existence only; no claim about search efficiency.
-- EM43, a 1D four-state cellular automaton with 70 parameters (60 rule entries + 10 program cells, 140 bits), trained on x in [0, 30], computes x+1, 2x, x mod 4, round(x/3) and x·(1 + x mod 2) exactly on [30, 1000] in every run. Two-input multiplication was not learned.
+- EM43, a 1D four-state cellular automaton with 70 parameters (60 rule entries + 10 program cells, 140 bits), trained on x in [0, 30], computes x+1, 2x, x mod 4, round(x/3) and x·(1 + x mod 2) exactly on the test range [30, 1000] in all runs (8 per task; 2 for the last). Two-input multiplication was not learned.
 - Other experiments: Game of Life with fixed rule learns x+k (random search about as good as a GA); a continuous 1D lattice with 3 trainable coefficients reaches 735 ± 107 of 800 on CartPole; a continuous 2D field adapts online to food/poison phases (meta-score 0.71; a memory RNN baseline 0.82).
 - The paper describes itself as foundational: it does not propose a competitive architecture.
 - Ongoing work: latent-universal machines LUTM-1, LUTM-6 and LU-A (fixed rule and interface, only the program changes; universality argued but not formally verified); NCPU-EM (neural cellular automata with one shared rule and a learned program per task, building on NCPU by Iliya Zhechev and Piotr Walas, ALIFE 2026).
@@ -33,6 +33,7 @@
 - [NCPU-EM](https://emergentcomputing.org/research/ncpu-em.html): neural cellular automata with programs.
 - [Iteration and reasoning](https://emergentcomputing.org/research/reasoning-models.html): related models and hypotheses.
 - [Local rules on parallel hardware](https://emergentcomputing.org/research/parallel-hardware.html): GPU search, locality bound for cellular arithmetic, analog media.
+- [Glossary](https://emergentcomputing.org/research/glossary.html): definitions of the terms used on the site.
 - [Applied research](https://emergentcomputing.org/research/applied-research.html): collaboration scope and method.
 
 ## Code

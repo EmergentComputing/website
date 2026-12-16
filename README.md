@@ -16,27 +16,47 @@ research/emergent-models.html       pinned: framework, theory, experiments (EM43
 research/lu-machines.html           pinned: LUTM-1, LUTM-6, LU-A
 research/ncpu-em.html               pinned: NCPU-EM (loads research/ncpu-model.js, the trained weights)
 research/<slug>.html                one file per post
+research/glossary.html              definitions of the terms used on the site
 research/_template.html             starting point for a new post (noindex)
 style.css                           all styles; colour tokens at the top (light), dark overrides below them
 viz.js                              model engine: EM43, LUTM-6, CEM1D, CEM2D data, GoL-EM, LU-A, NCPU-EM-1D, sine MLP
 script.js                           light/dark toggle, EM43 hero, figures (<canvas data-viz=...>), explorer, BibTeX copy
 images/team/                        320×320 team photos
+images/og.png                       1200×630 link-preview image (the EM43 hero)
 sitemap.xml, robots.txt, llms.txt, 404.html, _redirects (Netlify only), .nojekyll (GitHub Pages)
 ```
 
 Old URLs (`/emergent-models.html`, `/reasoning-models.html`, `/applied-research.html`, `/blog/...`) redirect to
 `/research/` through `_redirects` on Netlify. On GitHub Pages these redirects do not exist.
 
+## Research articles
+
+Every page in `research/` (pinned articles and dated posts) has the same structure:
+
+```text
+post-head     link back to Research, title, one-paragraph lede, meta line (status, type, dates, reading time)
+key           "In short": 3 to 5 one-sentence points, facts first
+toc           links to the sections
+post-section  one <section class="post-section" id="..."> per h2; prose in .prose, figures and tables between
+post-foot     related articles, glossary link, contact
+post-nav      back to all research
+```
+
+Head: title `Name — Emergent Computing`, description, canonical, Open Graph with `images/og.png`, BlogPosting JSON-LD.
+Maths: inline `<span class="m">`, display `<p class="formula">`, both in STIX Two Text loaded as a character subset;
+add any new maths character to the `&text=` list of the STIX link on every page.
+
 ## Adding a research post
 
 1. Copy `research/_template.html` to `research/<short-slug>.html`.
-2. Fill in every `TODO` (title, description, slug, dates, author, body) and delete the `noindex` line.
+2. Fill in every `TODO` (title, description, slug, dates, body) and delete the `noindex` line.
 3. Add an entry at the top of the "Posts" list in `research/index.html` and to its JSON-LD `blogPost` list.
 4. Optionally list it under "Research" in `index.html`, and add a `<url>` entry to `sitemap.xml`.
 5. Commit and push.
 
 Figures: inline SVG, HTML/CSS, or `<canvas data-viz="name">` using a figure defined in `script.js`
-(static figures in `FIGS`, animated ones in `ANIM`). Put image files in `images/research/`.
+(static figures in `FIGS`, animated ones in `ANIM`). Set canvas heights with the `h-240` … `h-470` classes, not
+inline styles. Put image files in `images/research/`.
 
 ## Local preview (Windows, PowerShell)
 
@@ -49,8 +69,9 @@ Then open http://localhost:8000.
 
 ## Writing style
 
-State what was done and what was found; give numbers with their conditions; keep limitations visible;
-label untested ideas as hypotheses. No marketing language.
+Clarity first. Say the idea in plain words before any formula; define every term and abbreviation on first use
+(or link the glossary); use one name per concept; one idea per paragraph; facts before interpretation. Give numbers
+with their conditions, keep limitations visible, label untested ideas as hypotheses. No marketing language.
 
 ## Colours
 

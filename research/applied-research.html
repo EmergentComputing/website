@@ -5,34 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){var m;try{m=localStorage.getItem("ec-mode");}catch(e){}if(m!=="light"&&m!=="dark"){m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.mode=m;})();</script>
   <title>Applied research — Emergent Computing</title>
-  <meta name="description" content="Joint projects where small iterated models, program search or evolutionary optimisation fit the problem: scope and method.">
+  <meta name="description" content="Joint projects where small iterated models, program search or evolutionary optimisation fit the problem: which problems fit and how we work.">
   <meta name="author" content="Emergent Computing">
   <link rel="canonical" href="https://emergentcomputing.org/research/applied-research.html">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:site_name" content="Emergent Computing">
   <meta property="og:url" content="https://emergentcomputing.org/research/applied-research.html">
   <meta property="og:title" content="Applied research">
-  <meta property="og:description" content="Joint projects where small iterated models, program search or evolutionary optimisation fit the problem: scope and method.">
-  <meta property="og:image" content="https://emergentcomputing.org/images/logo.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:description" content="Joint projects where small iterated models, program search or evolutionary optimisation fit the problem: which problems fit and how we work.">
+  <meta property="og:image" content="https://emergentcomputing.org/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-10-26">
+  <meta property="article:modified_time" content="2026-12-16">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" href="../images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;1,400&amp;text=%28%29%2A%2B%2C.%2F0123456789%3A%3DABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5Dabcdefghijklmnopqrstuvwxyz%7B%7D%CC%84%CE%A9%CF%80%E2%84%95%E2%86%90%E2%87%80%E2%88%92%E2%89%A4%E2%8B%85&amp;display=swap">
   <link rel="stylesheet" href="../style.css">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "headline": "Applied research",
-  "description": "Joint projects where small iterated models, program search or evolutionary optimisation fit the problem: scope and method.",
+  "@type": "BlogPosting",
+  "headline": "Applied research and collaborations",
+  "description": "Joint projects where small iterated models, program search or evolutionary optimisation fit the problem: which problems fit and how we work.",
   "datePublished": "2026-10-26",
-  "dateModified": "2026-10-27",
+  "dateModified": "2026-12-16",
   "url": "https://emergentcomputing.org/research/applied-research.html",
   "mainEntityOfPage": "https://emergentcomputing.org/research/applied-research.html",
+  "image": "https://emergentcomputing.org/images/og.png",
   "author": {
     "@type": "ResearchOrganization",
     "@id": "https://emergentcomputing.org/#organization",
@@ -41,11 +47,15 @@
   "publisher": {
     "@id": "https://emergentcomputing.org/#organization"
   },
+  "isPartOf": {
+    "@id": "https://emergentcomputing.org/research/#blog"
+  },
   "about": [
     "Collaboration",
     "Evolutionary optimisation",
-    "Control"
-  ]
+    "Small models"
+  ],
+  "inLanguage": "en"
 }
   </script>
 </head>
@@ -54,14 +64,14 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../index.html"><img src="../images/logo.png" alt="" width="30" height="30">Emergent Computing</a>
+      <a class="brand" href="../"><img src="../images/logo.png" alt="" width="30" height="30">Emergent Computing</a>
       <nav class="nav" aria-label="Main">
-        <a href="../index.html#emergent-models">Emergent Models</a>
-        <a href="index.html" aria-current="page">Research</a>
-        <a href="../index.html#publications">Publications</a>
-        <a href="../index.html#code">Code</a>
-        <a href="../index.html#people">People</a>
-        <a href="../index.html#contact">Contact</a>
+        <a href="../#emergent-models">Emergent Models</a>
+        <a href="./" aria-current="page">Research</a>
+        <a href="../#publications">Publications</a>
+        <a href="../#code">Code</a>
+        <a href="../#people">People</a>
+        <a href="../#contact">Contact</a>
       </nav>
       <button class="mode-toggle" type="button" data-mode-toggle aria-label="Switch colour mode"><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg><svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg></button>
     </div>
@@ -69,50 +79,84 @@
 
   <main id="main">
     <div class="wrap">
-      <header class="page-head">
-        <p class="kicker">Collaboration · <span class="status collab">open</span></p>
-        <h1>Applied research</h1>
-        <p class="lede">We take on joint projects when a problem is a good test of our methods and the results can be published.</p>
-      </header>
+      <article class="post">
+        <header class="post-head">
+          <p class="kicker"><a href="./">Research</a></p>
+          <h1>Applied research</h1>
+          <p class="lede">We take on joint projects when a problem is a good test of our methods and the results can be published.</p>
+          <p class="post-meta"><span class="status collab">Open</span><span>Collaboration</span><span><time datetime="2026-10-26">26 October 2026</time>, updated <time datetime="2026-12-16">16 December 2026</time></span><span>1 min read</span></p>
+        </header>
 
-      <div class="prose">
-        <h2>Problems that fit</h2>
-        <ul>
-          <li><b>Exact procedures from few examples.</b> Tasks where the answer must stay correct outside the range of the data, and a small rule is plausible.</li>
-          <li><b>Control with very small models.</b> Controllers with tens to hundreds of parameters, where memory, power or interpretability matter more than peak performance.</li>
-          <li><b>Optimising non-differentiable systems.</b> Simulators, discrete structures or long recurrent loops where gradients are unavailable or unreliable, and evolutionary or other black-box search is the realistic option.</li>
-          <li><b>Parallel simulation.</b> Moving cellular-automaton or population-based workloads onto GPUs.</li>
-        </ul>
+        <aside class="key" aria-label="In short">
+          <p class="key-label">In short</p>
+          <ul>
+          <li>Problems that fit: exact procedures learned from few examples, control with very small models, optimisation of systems without gradients, and parallel simulation.</li>
+          <li>Method: a question the project can answer either way, a standard baseline first, public code, and negative results reported.</li>
+          <li>Our methods are research tools and are slower to train than standard neural networks.</li>
+          </ul>
+        </aside>
 
-        <h2>How we work</h2>
-        <ol>
-          <li>State a question that the project can answer either way.</li>
-          <li>Run a conventional baseline first. If a standard method solves the problem, that is the result.</li>
-          <li>Publish code and report negative results.</li>
-        </ol>
-        <p>Our current methods are research tools, not products. They are slower to train than standard neural networks and their advantages are still being measured; see the limitations in <a href="emergent-models.html#experiments">Emergent Models</a>.</p>
+        <nav class="toc" aria-label="On this page">
+          <a href="#fit">Problems that fit</a>
+          <a href="#method">How we work</a>
+          <a href="#contact">Contact</a>
+        </nav>
 
-        <h2>Contact</h2>
-        <p>Describe the problem, the data, and what a successful outcome would look like: <a href="mailto:info@emergentcomputing.org">info@emergentcomputing.org</a>.</p>
-      </div>
+        <section class="post-section" id="fit">
+          <div class="prose">
+            <h2>Problems that fit</h2>
+            <ul>
+              <li><b>Exact procedures from few examples.</b> Tasks where the answer must stay correct outside the range of the data, and a small rule is plausible.</li>
+              <li><b>Control with very small models.</b> Controllers with tens to hundreds of parameters, where memory, power or interpretability matter more than peak performance.</li>
+              <li><b>Optimising systems without gradients.</b> Simulators, discrete structures or long recurrent loops where gradients are unavailable or unreliable, and evolutionary or other black-box search is the realistic option.</li>
+              <li><b>Parallel simulation.</b> Moving cellular-automaton or population-based workloads onto GPUs.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="post-section" id="method">
+          <div class="prose">
+            <h2>How we work</h2>
+            <ol>
+              <li>State a question that the project can answer either way.</li>
+              <li>Run a standard baseline first. If a standard method solves the problem, that is the result.</li>
+              <li>Publish the code and report negative results.</li>
+            </ol>
+            <p>Our methods are research tools. They are slower to train than standard neural networks, and their advantages are still being measured; see the limits in <a href="emergent-models.html#continuous">Emergent Models</a>.</p>
+          </div>
+        </section>
+
+        <section class="post-section" id="contact">
+          <div class="prose">
+            <h2>Contact</h2>
+            <p>Describe the problem, the data, and what a successful outcome would look like: <a href="mailto:info@emergentcomputing.org">info@emergentcomputing.org</a>.</p>
+          </div>
+        </section>
+
+        <footer class="post-foot">
+          <p><b>Related:</b> <a href="emergent-models.html">Emergent Models</a> · <a href="parallel-hardware.html">Local rules on parallel hardware</a></p>
+          <p>Terms are defined in the <a href="glossary.html">glossary</a>. Questions and corrections: <a href="mailto:info@emergentcomputing.org">info@emergentcomputing.org</a>.</p>
+        </footer>
+      </article>
       <nav class="post-nav" aria-label="Post navigation">
-        <a href="index.html">← All research</a>
+        <a href="./">Back to all research</a>
       </nav>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="brand" href="../index.html"><img src="../images/logo.png" alt="" width="26" height="26">Emergent Computing</a>
+      <a class="brand" href="../"><img src="../images/logo.png" alt="" width="26" height="26">Emergent Computing</a>
       <nav aria-label="Footer">
-        <a href="../index.html#emergent-models">Emergent Models</a>
-        <a href="index.html">Research</a>
-        <a href="../index.html#publications">Publications</a>
+        <a href="../#emergent-models">Emergent Models</a>
+        <a href="./">Research</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="../#publications">Publications</a>
         <a href="https://github.com/EmergentComputing">GitHub</a>
         <a href="https://discord.gg/srwdnJgEMH">Discord</a>
         <a href="mailto:info@emergentcomputing.org">info@emergentcomputing.org</a>
       </nav>
-      <p>© <span data-year>2026</span> Emergent Computing · No cookies, no analytics.</p>
+      <p>© <span data-year>2026</span> Emergent Computing. No cookies, no analytics.</p>
     </div>
   </footer>
 
