@@ -197,12 +197,11 @@ canvas[data-viz] { display: block; width: 100%; background: var(--fig); }
 .training-note { margin: 28px 0 0; max-width: 46em; color: var(--ink-2); }
 
 .em-block { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; margin-top: 88px; border-top: 1px solid var(--rule); padding-top: 32px; }
-.em-block h3, .em-result h3, .sub { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -0.012em; margin: 0 0 14px; }
+.em-block h3, .sub { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -0.012em; margin: 0 0 14px; }
 .em-block p { color: var(--ink-2); }
 .em-block canvas { height: 300px; }
+.em-block > .em-note { grid-column: 1 / -1; max-width: 46em; margin: 0; }
 
-.em-result { margin-top: 88px; border-top: 1px solid var(--rule); padding-top: 32px; }
-.em-result > p { color: var(--ink-2); max-width: 46em; }
 .facts { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 8px 0 22px; }
 .facts div { display: flex; flex-direction: column; }
 .facts dt { font: 500 13.5px var(--text); color: var(--ink-3); }
@@ -213,7 +212,12 @@ canvas[data-viz] { display: block; width: 100%; background: var(--fig); }
 .sub { margin-top: 88px !important; padding-top: 32px; border-top: 1px solid var(--rule); }
 
 .em-links { margin-top: 28px; }
-.substrates { margin-top: 6px; }
+.substrate-figs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; max-width: 980px; align-items: start; margin: 8px 0 24px; }
+.substrate-figs figure { margin: 0; }
+.substrate-figs canvas { height: 250px; }
+.substrate-figs figcaption { font-size: 14.5px; }
+.substrate-figs figcaption { margin-top: 8px; }
+@media (max-width: 860px) { .substrate-figs { grid-template-columns: 1fr; max-width: 420px; } .substrate-figs canvas { height: 250px; } }
 .multiples + .fig-cap { margin-top: 12px; }
 .nav-short { display: none; }
 .related { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; }
@@ -382,7 +386,7 @@ table.data td.num { font-family: var(--mono); font-size: 13.5px; white-space: no
   .hero-fig canvas { height: 320px; }
   .em-how canvas { height: 280px; }
   .em-block canvas { height: 250px; }
-  .em-block, .em-result, .sub { margin-top: 56px !important; }
+  .em-block, .sub { margin-top: 56px !important; }
   .figure-row, .figure-row.cols-2, .figure-row.cols-lu, .pins { grid-template-columns: 1fr; }
   .figure-row.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .figure-row.trio canvas { height: 200px; }

@@ -226,32 +226,15 @@
             <canvas data-viz="sine" role="img" aria-label="A sigmoid network trained on sin x fits the training range and diverges outside it; a looped model matches sin x everywhere"></canvas>
             <figcaption>Red: a sigmoid network with two hidden layers of 32 units, trained on sin x for 0 ≤ x ≤ 4π. Blue: a looped model. Dashed: sin x.</figcaption>
           </figure>
+          <p class="em-note">EM43 shows this on simple arithmetic. Trained only on inputs <span class="m"><i>x</i> ≤ 30</span>, with 70 parameters (140 bits), it learned <span class="m"><i>x</i> + 1</span>, <span class="m">2<i>x</i></span>, <span class="m">round(<i>x</i>/3)</span>, <span class="m"><i>x</i> mod 4</span> (a discrete sine: 0, 1, 2, 3, 0, …) and <span class="m"><i>x</i>⋅(1 + <i>x</i> mod 2)</span> (a discrete sine with growing amplitude), and computed them exactly on every input up to 1000, in every training run. <a href="research/emergent-models.html#em43">EM43 results in the article</a>.</p>
         </div>
 
-        <div class="em-result">
-          <h3>EM43: a model that generalises simple arithmetic from tiny datasets</h3>
-          <dl class="facts">
-            <div><dt>parameters</dt><dd>70 (140 bits)</dd></div>
-            <div><dt>trained on</dt><dd><span class="m"><i>x</i> ≤ 30</span></dd></div>
-            <div><dt>exact on every input</dt><dd><span class="m"><i>x</i> ≤ 1000</span></dd></div>
-          </dl>
-          <p>EM43 learned <span class="m"><i>x</i> + 1</span>, <span class="m">2<i>x</i></span>, <span class="m"><i>x</i> mod 4</span>, <span class="m">round(<i>x</i>/3)</span> and <span class="m"><i>x</i>⋅(1 + <i>x</i> mod 2)</span> in every training run, with no error on any input tested: every <span class="m"><i>x</i></span> up to 1000, and sample inputs between 10 000 and 50 000.</p>
-          <p><span class="m"><i>x</i> mod 4</span> is a discrete sine (it repeats 0, 1, 2, 3) and <span class="m"><i>x</i>⋅(1 + <i>x</i> mod 2)</span> is one with growing amplitude. Like <span class="m">sin <i>x</i></span>, neither can be represented by a fixed-depth network on all inputs. In the models that work, the space-time pattern keeps the same shape as the input grows; the paper calls this <i>geometric grokking</i>. Two-input multiplication <span class="m"><i>a</i>⋅<i>b</i></span> was not learned.</p>
-          <div class="multiples">
-            <div><canvas data-viz="em43" data-task="mod4" data-x="15" role="img" aria-label="EM43 computing 15 mod 4"></canvas><p class="fig-cap">x = 15 → 3</p></div>
-            <div><canvas data-viz="em43" data-task="mod4" data-x="47" role="img" aria-label="EM43 computing 47 mod 4"></canvas><p class="fig-cap">x = 47 → 3</p></div>
-            <div><canvas data-viz="em43" data-task="mod4" data-x="120" role="img" aria-label="EM43 computing 120 mod 4"></canvas><p class="fig-cap">x = 120 → 0</p></div>
-          </div>
-          <p class="fig-cap">The same <i>x</i> mod 4 model at x = 15 (inside the training range), 47 and 120 (outside).</p>
+        <h3 class="sub">Other substrates</h3>
+        <div class="substrate-figs">
+          <figure><canvas data-viz="pulse" data-runs="1" role="img" aria-label="An impulse pair in the learned CEM1D lattice travelling left, time running downward"></canvas><figcaption><b>CEM1D.</b> Continuous-valued cells in one dimension. An impulse pair travels left under the learned rule. Balances CartPole for 735 ± 107 of 800 steps.</figcaption></figure>
+          <figure><canvas data-viz="cem2d" data-fields="c" role="img" aria-label="Learned initial state of the CEM2D fast activation field, with input and output cells outlined"></canvas><figcaption><b>CEM2D (Meta-Life).</b> A continuous 2D grid that steers an agent to food, away from poison, and adapts when the two swap.</figcaption></figure>
+          <figure><canvas data-viz="gol" data-xs="2,5,9" role="img" aria-label="Game of Life board running the learned x + 2 program for x = 2, 5 and 9"></canvas><figcaption><b>Game of Life.</b> Conway's rule is fixed; only two gliders are placed. Exact on x + k up to 200 after training on x ≤ 10.</figcaption></figure>
         </div>
-
-        <h3 class="sub">Other substrates in the paper</h3>
-        <p class="sub-intro">A substrate is the dynamical system a model runs on.</p>
-        <ul class="items substrates">
-          <li><span class="name">Game of Life</span><p class="desc">Conway's rule stays fixed; only the positions of two gliders are searched. Learns x + k exactly up to x = 200 after training on x ≤ 10. Random search does about as well as the genetic algorithm.</p></li>
-          <li><span class="name">CEM1D</span><p class="desc">A one-dimensional automaton with continuous-valued cells. Balances CartPole for 735 ± 107 of 800 steps.</p></li>
-          <li><span class="name">CEM2D (Meta-Life)</span><p class="desc">A two-dimensional grid that controls an agent: it forages food, avoids poison, and adapts online when the two swap roles.</p></li>
-        </ul>
         <div class="link-row em-links">
           <a href="research/emergent-models.html">Full article</a>
           <a href="https://arxiv.org/abs/2608.14019">Paper (arXiv 2608.14019)</a>

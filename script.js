@@ -208,17 +208,17 @@
 
     // CEM2D fast field after food and after poison; ports outlined, phase cell circled.
     cem2d(cv, c) {
-      const { ctx, w, h } = VZ.fit(cv), D = VZ.CEM2D, col = diverging(c), cm = cv.dataset.fields === "cm";
+      const { ctx, w, h } = VZ.fit(cv), D = VZ.CEM2D, col = diverging(c), cm = cv.dataset.fields === "cm" || cv.dataset.fields === "c", one = cv.dataset.fields === "c";
       ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h);
-      const gap = 30, s = Math.min((w - gap - 24) / 16, (h - 72) / 8), ox0 = (w - 16 * s - gap) / 2, oy = Math.max(8, (h - 8 * s - 60) / 2);
-      const panels = cm ? [["c, fast activation", D.c], ["m, slow memory", D.m]] : [["after food", D.food], ["after poison", D.poison]];
+      const n = one ? 1 : 2, gap = 30, s = Math.min((w - (n - 1) * gap - 24) / (8 * n), (h - 72) / 8), ox0 = (w - 8 * n * s - (n - 1) * gap) / 2, oy = Math.max(8, (h - 8 * s - 60) / 2);
+      const panels = one ? [["fast activation field", D.c]] : cm ? [["c, fast activation", D.c], ["m, slow memory", D.m]] : [["after food", D.food], ["after poison", D.poison]];
       panels.forEach(([name, F], k) => {
         const ox = ox0 + k * (8 * s + gap), vmax = cm ? Math.max(...F.flat().map(Math.abs)) : 3.6;
         for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { ctx.fillStyle = col(F[i][j], vmax); ctx.fillRect(ox + j * s + 0.5, oy + i * s + 0.5, s - 1, s - 1); }
         ctx.strokeStyle = c.ink2; ctx.lineWidth = 1; ctx.strokeRect(Math.round(ox) - 0.5, Math.round(oy) - 0.5, Math.round(8 * s) + 1, Math.round(8 * s) + 1);
         for (const [p, [i, j]] of Object.entries(D.ports)) {
           ctx.strokeStyle = p[0] === "I" ? c.ink : c.green; ctx.lineWidth = 1.5; ctx.strokeRect(ox + j * s + 2, oy + i * s + 2, s - 4, s - 4);
-          if (s > 22) text(ctx, p, ox + j * s + s / 2, oy + i * s + s / 2 + 4, p[0] === "I" ? c.ink : c.green, "center", `${Math.round(s * 0.3)}px ${MONO}`);
+          if (s > 22 && !one) text(ctx, p, ox + j * s + s / 2, oy + i * s + s / 2 + 4, p[0] === "I" ? c.ink : c.green, "center", `${Math.round(s * 0.3)}px ${MONO}`);
         }
         if (!cm) {
           const [mi, mj] = D.memory;
@@ -400,7 +400,7 @@
       const run = cv._runs[k], f = u < h0 ? 0 : Math.min(run.steps, Math.floor((u - h0) * fps)), a = run.frames[f], D = VZ.GOL, N = run.N;
       const { ctx, w, h } = VZ.fit(cv);
       ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h);
-      const s = Math.min((w - 20) / N, (h - 64) / N), B = N * s, ox = (w - B) / 2, oy = 10;
+      const s = Math.min((w - 20) / N, (h - 80) / N), B = N * s, ox = (w - B) / 2, oy = 22;
       ctx.fillStyle = c.page; ctx.fillRect(ox, oy, D.Lp * s, D.Lp * s);
       ctx.strokeStyle = c.ink3; ctx.lineWidth = 1; ctx.strokeRect(ox + 0.5, oy + 0.5, D.Lp * s - 1, D.Lp * s - 1);
       ctx.strokeStyle = c.grid;
@@ -419,31 +419,35 @@
         ctx.strokeStyle = c.ink3; ctx.beginPath(); ctx.moveTo(X(q), ay); ctx.lineTo(X(q), ay + 5); ctx.stroke();
         text(ctx, String(q), X(q), ay + 17, c.ink3, "center");
       }
-      text(ctx, "program", ox + 3, oy + D.Lp * s + 12, c.ink3);
+      text(ctx, "program", ox, oy - 7, c.ink3);
       const mark = (q, lab) => text(ctx, lab, X(q), ay + 38, c.red, "center", MATH);
       if (f === 0) mark(run.x, `x = ${run.x}`);
       if (f === run.steps && run.blk) mark(run.y, `y = ${run.y}`);
-      text(ctx, `t = ${f}`, ox + B, ay + 38, c.ink3, "right");
+      text(ctx, `t = ${f}`, ox + B, oy - 7, c.ink3, "right");
     },
 
     // CEM1D: two impulse pairs under the learned rule; one travels left, the other right.
     pulse(cv, c, t) {
-      if (!cv._runs) cv._runs = [[3, -3, "+ −", "moves left"], [3, 3, "+ +", "moves right"]].map(([a, b, pair, dir]) => ({ pair, dir, ...VZ.cem1dPulse([a, b]) }));
+      if (!cv._runs) cv._runs = [[3, -3, "+ −", "moves left"], [3, 3, "+ +", "moves right"]].slice(0, cv.dataset.runs === "1" ? 1 : 2).map(([a, b, pair, dir]) => ({ pair, dir, ...VZ.cem1dPulse([a, b]) }));
       const steps = 18, rev = 3.2, u = t % (rev + 2.8), rows = Math.min(steps + 1, Math.floor((u / rev) * (steps + 1)) + 1);
       const { ctx, w, h } = VZ.fit(cv), col = diverging(c);
       ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h);
-      const lm = 26, gap = 28, pw = (w - lm - gap - 10) / 2, L = 19, s = Math.min(pw / L, (h - 96) / (steps + 1));
+      const n = cv._runs.length, lm = 34, gap = 28, pw = (w - lm - (n - 1) * gap - 10) / n, L = 19, s = Math.min(pw / L, (h - 96) / (steps + 1));
       cv._runs.forEach((r, p) => {
         const ox = lm + p * (pw + gap) + (pw - L * s) / 2, oy = 6;
         for (let k = 0; k < rows; k++) for (let j = 0; j < L; j++) { ctx.fillStyle = col(r.rows[k][j], 3); ctx.fillRect(ox + j * s + 0.5, oy + k * s + 0.5, s - 1, s - 1); }
         ctx.strokeStyle = c.rule; ctx.lineWidth = 1; ctx.strokeRect(ox - 0.5, oy - 0.5, L * s + 1, (steps + 1) * s + 1);
         ctx.strokeStyle = c.ink; ctx.lineWidth = 1.5; ctx.strokeRect(ox + 8 * s + 1, oy + 1, 2 * s - 2, s - 2);
-        text(ctx, r.pair, ox + (L * s) / 2, oy + (steps + 1) * s + 19, c.ink2, "center");
-        text(ctx, r.dir, ox + (L * s) / 2, oy + (steps + 1) * s + 34, c.ink2, "center");
+        if (n > 1) { text(ctx, r.pair, ox + (L * s) / 2, oy + (steps + 1) * s + 19, c.ink2, "center"); text(ctx, r.dir, ox + (L * s) / 2, oy + (steps + 1) * s + 34, c.ink2, "center"); }
+        else text(ctx, `pair ${r.pair} ${r.dir}`, ox + (L * s) / 2, oy + (steps + 1) * s + 22, c.ink2, "center");
       });
-      arrow(ctx, 12, 8, 12, 6 + (steps + 1) * s, c.ink3, 1.2);
+      // Time axis: a thin line ending in a small open arrowhead, labelled at the top, beside the first panel.
+      const tx = lm + (pw - L * s) / 2 - 12, ty0 = 20, ty1 = 6 + (steps + 1) * s;
+      ctx.strokeStyle = c.ink3; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(tx, ty0); ctx.lineTo(tx, ty1);
+      ctx.moveTo(tx - 3.5, ty1 - 5); ctx.lineTo(tx, ty1); ctx.lineTo(tx + 3.5, ty1 - 5); ctx.stroke();
+      text(ctx, "time", tx, 12, c.ink3, "center", `10px ${MONO}`);
       const bw = Math.min(220, w - lm - 10);
-      colorbar(ctx, c, col, lm + (w - lm - 10 - bw) / 2, 6 + (steps + 1) * s + 52, bw, 3);
+      colorbar(ctx, c, col, lm + (w - lm - 10 - bw) / 2, 6 + (steps + 1) * s + (n > 1 ? 52 : 38), bw, 3);
     },
   };
 
