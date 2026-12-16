@@ -91,17 +91,17 @@
           <p class="kicker"><a href="./">Research</a></p>
           <h1>Emergent Models</h1>
           <p class="lede">An Emergent Model computes by running a simple dynamical system, such as a cellular automaton. Our paper defines the model, proves that some instances can compute any computable function, and tests small instances on arithmetic and control tasks.</p>
-          <p class="post-meta"><span class="status pub">Published</span><span>Pinned article</span><span><time datetime="2026-10-26">26 October 2026</time>, updated <time datetime="2026-12-16">16 December 2026</time></span><span>13 min read</span></p>
+          <p class="post-meta"><span class="status pub">Published</span><span>Pinned article</span><span><time datetime="2026-10-26">26 October 2026</time>, updated <time datetime="2026-12-16">16 December 2026</time></span><span>9 min read</span></p>
         </header>
 
         <aside class="key" aria-label="In short">
           <p class="key-label">In short</p>
           <ul>
-          <li>An Emergent Model writes the input into the state of a dynamical system, applies one fixed rule repeatedly until the state signals that it has finished, and reads the output from the final state.</li>
-          <li>Training searches for the initial state, called the program, and optionally for the rule. We use genetic algorithms, because the rule is applied many times, often to discrete values, and has no useful gradient.</li>
-          <li>A theorem shows that some Emergent Models can compute every computable function by changing only the program. This guarantees that solutions exist; it does not say how hard they are to find.</li>
-          <li>Main result: EM43, a cellular automaton with 70 parameters (140 bits), trained on inputs 0 to 30, computes five integer functions exactly on every test input up to 1000, in all runs.</li>
-          <li>The paper is foundational. It does not propose a competitive architecture, and several tasks were not learned.</li>
+          <li>An Emergent Model writes the input into the state of a dynamical system, applies one fixed rule until a halting condition holds, and reads the output from the final state.</li>
+          <li>Training searches for the program, a learned part of the initial state, and optionally for the rule, with genetic algorithms.</li>
+          <li>A theorem shows that some Emergent Models can compute any computable function by changing only the program.</li>
+          <li>EM43, a cellular automaton with 70 parameters (140 bits) trained on inputs up to 30, computes five integer functions exactly on every test input up to 1000, in all runs.</li>
+          <li>The models are small and the tasks simple: the paper tests whether the framework works, not whether it beats standard methods.</li>
           </ul>
         </aside>
 
@@ -109,8 +109,7 @@
           <a href="#model">The model</a>
           <a href="#iteration">Why iterate</a>
           <a href="#universality">Latent universality</a>
-          <a href="#experiments">Experiments</a>
-          <a href="#em43">EM43 and geometric grokking</a>
+          <a href="#em43">EM43</a>
           <a href="#gol">Game of Life</a>
           <a href="#continuous">Continuous substrates</a>
           <a href="#open">Open questions</a>
@@ -120,120 +119,65 @@
         <section class="post-section" id="model">
           <div class="prose">
             <h2>The model</h2>
-            <p>An Emergent Model has four parts: a state, a rule that updates the state, a condition that stops the run, and an interface that writes inputs and reads outputs.</p>
+            <p>An Emergent Model has four parts:</p>
             <ul>
               <li><b>State</b> <i>s</i>: a value on each cell of a fixed set of cells, for example a row of cells that each hold one of four colours.</li>
-              <li><b>Rule</b> <i class="fn">f</i>: maps the state to the next state. It is usually <i>local</i>: the new value of a cell depends only on the cell and its neighbours, and all cells are updated at once.</li>
+              <li><b>Rule</b> <i class="fn">f</i>: maps the state to the next state. It is usually <i>local</i>: each cell's new value depends only on the cell and its neighbours, and all cells are updated at once.</li>
               <li><b>Halting condition</b> <i>H</i>: checked after every step. The run stops at the first step where it holds, so the number of steps depends on the input.</li>
               <li><b>Interface</b>: an encoder <i>E</i> writes the input into the state, and a decoder <i>D</i> reads the output from the final state.</li>
             </ul>
-            <p>The learned part of the initial state is called the <b>program</b> <i>p</i>. The encoded input is placed next to it; the paper writes this combination as <span class="m"><i>p</i> <svg class="op" viewBox="0 0 10 10" role="img" aria-label="⊕"><circle cx="5" cy="5" r="4.3"/><path d="M5 0.7v8.6M0.7 5h8.6"/></svg> <i>E</i>(<i>x</i>)</span>. A prediction is then</p>
+            <p>The learned part of the initial state is the <b>program</b> <i>p</i>; the encoded input is placed next to it, written <span class="m"><i>p</i> <svg class="op" viewBox="0 0 10 10" role="img" aria-label="⊕"><circle cx="5" cy="5" r="4.3"/><path d="M5 0.7v8.6M0.7 5h8.6"/></svg> <i>E</i>(<i>x</i>)</span>. A prediction is</p>
             <p class="formula"><i>y</i> = <i>D</i>(<i class="fn">f</i><sup><i>T</i></sup>(<i>p</i> <svg class="op" viewBox="0 0 10 10" role="img" aria-label="⊕"><circle cx="5" cy="5" r="4.3"/><path d="M5 0.7v8.6M0.7 5h8.6"/></svg> <i>E</i>(<i>x</i>))),&nbsp;&nbsp; <i>T</i> = min{<i>t</i> : <i>H</i>(<i>s</i><sub><i>t</i></sub>) = 1}</p>
             <p>If the halting condition never holds, the output is undefined. The state provides memory; repeating the rule provides computation time.</p>
-          </div>
-          <figure class="figure wide">
-            <div class="figure-body">
-              <svg class="diagram" viewBox="0 0 760 150" role="img" aria-label="Inference in an Emergent Model: the input x is encoded, combined with the program p, the rule f is iterated until the halting condition holds, and the decoder reads the output y.">
-            <defs>
-              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
-              </marker>
-            </defs>
-            <text x="18" y="95">x</text>
-            <line x1="34" y1="90" x2="68" y2="90" stroke="currentColor" marker-end="url(#arrow)"></line>
-            <rect class="box" x="70" y="70" width="56" height="40" rx="4"></rect>
-            <text x="98" y="95" text-anchor="middle">E</text>
-            <line x1="126" y1="90" x2="168" y2="90" stroke="currentColor" marker-end="url(#arrow)"></line>
-            <rect class="box" x="186" y="8" width="108" height="32" rx="4"></rect>
-            <text x="240" y="29" text-anchor="middle">program p</text>
-            <line x1="240" y1="40" x2="240" y2="68" stroke="currentColor" marker-end="url(#arrow)"></line>
-            <rect class="box" x="170" y="70" width="140" height="40" rx="4"></rect>
-            <text x="240" y="95" text-anchor="middle">s₀ = p ⊕ E(x)</text>
-            <line x1="310" y1="90" x2="348" y2="90" stroke="currentColor" marker-end="url(#arrow)"></line>
-            <rect class="box" x="350" y="70" width="150" height="40" rx="4"></rect>
-            <text x="425" y="95" text-anchor="middle">s ← f(s)</text>
-            <path d="M478 70 C 478 34, 372 34, 372 66" fill="none" stroke="currentColor" marker-end="url(#arrow)"></path>
-            <text x="425" y="28" text-anchor="middle">until H(s) = 1</text>
-            <line x1="500" y1="90" x2="538" y2="90" stroke="currentColor" marker-end="url(#arrow)"></line>
-            <rect class="box" x="540" y="70" width="56" height="40" rx="4"></rect>
-            <text x="568" y="95" text-anchor="middle">D</text>
-            <line x1="596" y1="90" x2="634" y2="90" stroke="currentColor" marker-end="url(#arrow)"></line>
-            <text x="644" y="95">y</text>
-            <text x="18" y="140" style="opacity:.6">T, the number of steps, depends on the input</text>
-          </svg>
-            </div>
-            <figcaption><b>One prediction.</b> The input is encoded and placed next to the program; the rule is applied until the halting condition holds; the decoder reads the output.</figcaption>
-          </figure>
-          <div class="prose">
-            <h3>Two kinds of parameters</h3>
-            <p>The program lives in the state, so it can change while the model runs; the paper calls its values <b>soft parameters</b>. The rule, the halting condition and the interface do not change while the model runs, like hardware, but they can be optimised during training; these are <b>hard parameters</b>.</p>
-            <h3>Streams of inputs</h3>
-            <p>For a sequence of inputs, as in a control task, the final state of one prediction can become the program of the next. The paper calls the map that does this a <b>retention operator</b> <i>R</i>: <span class="m"><i>p</i><sub><i>i</i>+1</sub> = <i>R</i>(<i>s</i><sub><i>T</i>,<i>i</i></sub>)</span>. The model then keeps a memory between inputs, and the inputs can change how it computes. The controllers below work this way.</p>
-            <h3>Training</h3>
-            <p>A genetic algorithm searches for the program and, optionally, the rule: a population of candidates is evaluated, and the best are kept, mutated and recombined. Only the decoded output is scored; the states in between are never supervised.</p>
+            <p><b>Training.</b> A genetic algorithm searches for the program and, optionally, the rule. Only the decoded output is scored; the states in between are never supervised.</p>
+            <details class="aside"><summary>Soft and hard parameters, streams of inputs</summary>
+              <p>The program lives in the state, so it can change while the model runs: the paper calls its values <b>soft parameters</b>. The rule, the halting condition and the interface stay fixed while the model runs but can be optimised during training: these are <b>hard parameters</b>.</p>
+              <p>For a sequence of inputs, as in a control task, the final state of one prediction can become the program of the next, through a <b>retention operator</b> <i>R</i>: <span class="m"><i>p</i><sub><i>i</i>+1</sub> = <i>R</i>(<i>s</i><sub><i>T</i>,<i>i</i></sub>)</span>. The model then keeps a memory between inputs. The controllers below work this way.</p>
+            </details>
           </div>
         </section>
 
         <section class="post-section" id="iteration">
           <div class="prose">
             <h2>Why iterate</h2>
-            <p>A feed-forward network has fixed depth: it applies the same number of operations to every input. Universal approximation theorems guarantee a good fit only on a bounded input range. Outside that range, for one-dimensional inputs, the activation function decides the shape of the output: sigmoid networks flatten to constants and ReLU networks become linear. No such network represents <span class="m">sin <i>x</i></span>, <span class="m">e<sup><i>x</i></sup></span> or <span class="m"><i>x</i> mod 4</span> on all inputs; it can only fit them on a bounded range (<a href="https://doi.org/10.1016/j.neunet.2024.106181">van Nuland, 2024</a>).</p>
-            <p>A model that applies one rule an input-dependent number of times can instead represent the procedure that generates such a function, and so extrapolate. With unbounded memory and time, iterated systems can be Turing complete, that is, able to compute every function a computer can compute; for recurrent networks see <a href="https://doi.org/10.1006/jcss.1995.1013">Siegelmann and Sontag (1995)</a>. The paper calls the set of functions a model family can represent on their whole domain its <b>global expressivity</b>; Turing completeness is the largest it can be. This removes a ceiling on what can be represented. It says nothing about how easy such models are to train.</p>
+            <p>A feed-forward network applies the same number of operations to every input. It can fit a function well on a bounded range, but outside that range its activation function decides the shape of the output: sigmoid networks flatten to constants, ReLU networks become linear. No such network represents <span class="m">sin <i>x</i></span> or <span class="m"><i>x</i> mod 4</span> on all inputs (<a href="https://doi.org/10.1016/j.neunet.2024.106181">van Nuland, 2024</a>).</p>
+            <p>A model that applies one rule an input-dependent number of times can instead represent the procedure that generates the function, and so extrapolate. With unbounded memory and time, such systems can compute any computable function; for recurrent networks see <a href="https://doi.org/10.1006/jcss.1995.1013">Siegelmann and Sontag (1995)</a>. This removes a limit on what can be represented. It says nothing about how easy the models are to train.</p>
           </div>
           <figure class="figure wide"><canvas class="h-300" data-viz="sine" role="img" aria-label="A sigmoid network trained on sin x fits the training range and diverges outside it; a looped model matches sin x everywhere"></canvas><figcaption><b>Fixed depth against iteration.</b> Red: a sigmoid network with two hidden layers of 32 units, trained on sin x for 0 ≤ x ≤ 4π. Blue: a looped model. Dashed: sin x.</figcaption></figure>
           <div class="prose">
-            <p>The paper states the central idea as a conjecture: applying a simple rule for an input-dependent number of steps is what lets a model extrapolate, while a single forward pass can only interpolate. <a href="reasoning-models.html">Iteration and reasoning</a> sets out how we plan to test it.</p>
+            <p>The paper states the central idea as a conjecture: iteration lets a model extrapolate, while a single forward pass can only interpolate. <a href="reasoning-models.html">Iteration and reasoning</a> sets out how we plan to test it.</p>
           </div>
         </section>
 
         <section class="post-section" id="universality">
           <div class="prose">
             <h2>Latent universality</h2>
-            <p>A Turing-complete system can run any program, but each algorithm may need its own way of writing the input. <b>Latent universality</b> is a stricter property of a whole Emergent Model, interface included: the rule, the halting condition, the encoder and the decoder are fixed, and changing the program alone is enough to compute any computable function.</p>
-            <p class="theorem"><b>Theorem (latent universality).</b> There is an Emergent Model with a fixed rule, a fixed halting condition and a fixed interface on binary strings such that every partial computable function <span class="m"><i>g</i> : {0,1}* ⇀ {0,1}*</span> is computed by some finite program <i>p</i>. <i>Partial</i> means that the function may be undefined for some inputs; there, the model never halts.</p>
+            <p>A Turing-complete system can run any program, but each algorithm may need its own way of writing the input. An Emergent Model is <b>latent-universal</b> if the rule, the halting condition and the interface are all fixed, and changing the program alone is enough to compute any computable function.</p>
+            <p class="theorem"><b>Theorem.</b> There is an Emergent Model with a fixed rule, halting condition and interface on binary strings such that every partial computable function <span class="m"><i>g</i> : {0,1}* ⇀ {0,1}*</span> is computed by some finite program <i>p</i>. (<i>Partial</i>: the function may be undefined for some inputs; there, the model never halts.)</p>
             <details class="aside"><summary>Proof idea</summary><p>Take a universal Turing machine whose program and input occupy separate regions of the tape. The initial state is then the program next to the encoded input, <span class="m"><i>p</i> <svg class="op" viewBox="0 0 10 10" role="img" aria-label="⊕"><circle cx="5" cy="5" r="4.3"/><path d="M5 0.7v8.6M0.7 5h8.6"/></svg> <i>E</i>(<i>x</i>)</span>, and the encoder never needs to know the program. A lemma extends the result to Conway's Game of Life, using Rendell's universal Turing machine built inside it.</p></details>
-            <p><b>Why the split matters for learning.</b> The interface fixes only where the input is written and where the output is read. Which function is computed is decided by the program alone. A search can therefore move between tasks by changing programs, without changing the rule or the interface.</p>
-            <p><b>What it does not say.</b> Programs are finite strings, so enumerating or sampling them at random eventually finds one for any computable function; the paper states this as a lemma on searchability. That is a statement of existence only: the search can take arbitrarily long. None of the models in the experiments is shown to be latent-universal, and no experimental result depends on the theorem. Concrete machines of this kind are the subject of <a href="lu-machines.html">Latent-universal machines</a>.</p>
-          </div>
-        </section>
-
-        <section class="post-section" id="experiments">
-          <div class="prose">
-            <h2>Experiments</h2>
-            <p>The paper tests deliberately small models, from tens to a few hundred parameters, on several <b>substrates</b>, the dynamical systems the models run on. The experiments test whether the framework works at all, and include no comparison with tuned standard methods. EM43 was trained several times per task; each of the other results comes from one representative run.</p>
-          </div>
-          <div class="table-scroll">
-            <table class="data">
-              <thead>
-                <tr><th>Model</th><th>Substrate</th><th>Searched</th><th>Task</th><th>Result</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>EM43</td><td>1D cellular automaton, 4 cell values</td><td>rule (60 entries) and program (10 cells): 140 bits</td><td>x + 1, 2x, x mod 4, round(x/3), x·(1 + x mod 2)</td><td>Trained on 0–30, 100% exact on 30–1000, in all runs (8 per task; 2 for the last). Two-input a·b not learned (below 20% on training inputs, below 10% on test inputs).</td></tr>
-                <tr><td>GoL-EM</td><td>Game of Life, rule fixed</td><td>positions of 2 gliders</td><td>x + k for k = −2, −1, 1, 2, 5</td><td>Trained on 0–10, 100% exact on 10–200. Parity-dependent x ± 1 not learned (50% on test inputs). A genetic algorithm did no better than random search.</td></tr>
-                <tr><td>GoL-EM</td><td>Game of Life, rule fixed</td><td>glider positions and sparse cells</td><td>CartPole (at most 500 steps)</td><td>317 ± 122 steps over 20 new episodes; random actions reach about 20. Most episodes end with the cart leaving the track.</td></tr>
-                <tr><td>CEM1D</td><td>continuous 1D lattice, 19 cells</td><td>3 rule coefficients; the state is inherited</td><td>CartPole (at most 800 steps)</td><td>735 ± 107 steps over 1000 new episodes. Uses the pole angle well and the cart position poorly.</td></tr>
-                <tr><td>CEM2D</td><td>8 × 8 grid, fast and slow field</td><td>35 rule and interface parameters; 128 state values inherited</td><td>Meta-Life: food and poison swap</td><td>Meta-score 0.71 (0: no adaptation, 1: perfect). A small recurrent network with memory reached 0.82.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="prose">
+            <p>For learning, this means a search can move between tasks by changing programs alone. It guarantees only that solutions exist: finding one can take arbitrarily long. None of the models in the experiments is shown to be latent-universal, and no result depends on the theorem. Concrete machines of this kind are the subject of <a href="lu-machines.html">Latent-universal machines</a>.</p>
           </div>
         </section>
 
         <section class="post-section" id="em43">
           <div class="prose">
-            <h2>EM43 and geometric grokking</h2>
-            <p>EM43 is a one-dimensional cellular automaton: a row of cells, each holding one of four values (white, black, red, blue), updated all at once from the cell and its two neighbours.</p>
+            <h2>EM43</h2>
+            <p>The paper tests small models, from tens to a few hundred parameters, on several <b>substrates</b>: the dynamical systems the models run on. It asks whether the framework works at all and makes no comparison with tuned standard methods. EM43 was trained several times per task; each of the other results comes from one representative run.</p>
+            <p>EM43 is a one-dimensional cellular automaton: a row of cells, each holding one of four values (white, black, red, blue), updated from the cell and its two neighbours.</p>
             <ul>
-              <li><b>Rule:</b> a lookup table over the 64 possible neighbourhoods. Four entries are fixed, so that empty space stays empty and an isolated red cell stays where it is; the other 60 are learned.</li>
-              <li><b>Program:</b> 10 cells to the left of an origin.</li>
-              <li><b>Input:</b> one red cell, <i>x</i> cells to the right of the origin.</li>
-              <li><b>Halting:</b> the run stops when blue cells make up at least half of the non-white cells.</li>
-              <li><b>Output:</b> the distance of the rightmost red cell from the origin.</li>
+              <li><b>Rule:</b> a lookup table over the 64 possible neighbourhoods; 60 entries are learned, 4 are fixed so that empty space stays empty.</li>
+              <li><b>Program:</b> 10 cells left of an origin. <b>Input:</b> one red cell, <i>x</i> cells right of the origin.</li>
+              <li><b>Halting:</b> blue cells make up at least half of the non-white cells. <b>Output:</b> the distance of the rightmost red cell from the origin.</li>
             </ul>
-            <p>Each of the 70 parameters takes one of four values, so the whole model is 140 bits. Trained on <span class="m"><i>x</i> ≤ 30</span>, EM43 learned <span class="m"><i>x</i> + 1</span>, <span class="m">2<i>x</i></span>, <span class="m"><i>x</i> mod 4</span>, <span class="m">round(<i>x</i>/3)</span> and <span class="m"><i>x</i>⋅(1 + <i>x</i> mod 2)</span>, exactly on the whole test range 30–1000, in every run.</p>
-            <p>In the runs that generalise, the computation is visible as a regular pattern in the space-time diagram, and the pattern keeps its shape as the input grows. For <span class="m"><i>x</i> mod 4</span>, signals from the program move the red cell four places to the left, again and again, until blue cells are the majority and the run stops with the red cell at the answer. The paper calls this <b>geometric grokking</b>. Whether it persists on harder tasks, or partly reflects these tasks and this interface, is open.</p>
+            <p><b>Result.</b> Trained on <span class="m"><i>x</i> ≤ 30</span>, EM43 learned <span class="m"><i>x</i> + 1</span>, <span class="m">2<i>x</i></span>, <span class="m"><i>x</i> mod 4</span>, <span class="m">round(<i>x</i>/3)</span> and <span class="m"><i>x</i>⋅(1 + <i>x</i> mod 2)</span> exactly on the whole test range 30–1000, in all runs (8 per task; 2 for the last). Two-input multiplication <span class="m"><i>a</i>⋅<i>b</i></span> was not learned: below 20% correct on training inputs, below 10% on test inputs.</p>
+            <p>In the runs that generalise, the space-time diagram shows a regular pattern that keeps its shape as the input grows. For <span class="m"><i>x</i> mod 4</span>, signals from the program move the red cell four places left, again and again, until blue cells are the majority. The paper calls this <b>geometric grokking</b>. Whether it holds on harder tasks is open.</p>
           </div>
+          <div class="figure-row trio">
+            <figure class="figure"><canvas class="h-280" data-viz="em43" data-task="mod4" data-x="15" role="img" aria-label="EM43 computing 15 mod 4"></canvas><figcaption>x = 15 → 3</figcaption></figure>
+            <figure class="figure"><canvas class="h-280" data-viz="em43" data-task="mod4" data-x="30" role="img" aria-label="EM43 computing 30 mod 4"></canvas><figcaption>x = 30 → 2</figcaption></figure>
+            <figure class="figure"><canvas class="h-280" data-viz="em43" data-task="mod4" data-x="70" role="img" aria-label="EM43 computing 70 mod 4"></canvas><figcaption>x = 70 → 2</figcaption></figure>
+          </div>
+          <p class="small muted fig-note">The same learned x mod 4 model at three input sizes; 70 is outside the training range. The panels are drawn at different scales.</p>
           <figure class="figure wide" data-explorer>
             <div class="controls">
               <label>task
@@ -250,66 +194,36 @@
             </div>
             <canvas role="img" aria-label="EM43 space-time diagram for the selected task and input"></canvas>
             <div class="readout" data-readout aria-live="polite"></div>
-            <figcaption><b>EM43 explorer.</b> Choose a task and an input up to 150. Time runs downward. The input is the red cell x places right of the green origin; the output is the position of the rightmost red cell when the run stops. All five models were trained on x ≤ 30.</figcaption>
+            <figcaption><b>Try it.</b> Choose a task and an input up to 150. Time runs downward; the output is the position of the rightmost red cell when the run stops. All five models were trained on x ≤ 30.</figcaption>
           </figure>
-          <div class="figure-row">
-            <figure class="figure"><canvas class="h-280" data-viz="em43" data-task="mod4" data-x="15" role="img" aria-label="EM43 computing 15 mod 4"></canvas><figcaption>x mod 4, x = 15 → 3</figcaption></figure>
-            <figure class="figure"><canvas class="h-280" data-viz="em43" data-task="mod4" data-x="30" role="img" aria-label="EM43 computing 30 mod 4"></canvas><figcaption>x = 30 → 2</figcaption></figure>
-            <figure class="figure"><canvas class="h-280" data-viz="em43" data-task="mod4" data-x="70" role="img" aria-label="EM43 computing 70 mod 4"></canvas><figcaption>x = 70 → 2, outside the training range</figcaption></figure>
-          </div>
-          <p class="small muted fig-note">The same learned x mod 4 model at three input sizes: the pattern keeps its shape. The panels are drawn at different scales.</p>
-          <div class="prose">
-          </div>
         </section>
 
         <section class="post-section" id="gol">
           <div class="prose">
             <h2>Game of Life</h2>
-            <p>Conway's Game of Life is a two-dimensional cellular automaton with a fixed rule; it is known to be Turing complete. Here the rule cannot change, so only the program is searched: the positions of two <i>gliders</i>, small patterns that travel diagonally across the grid.</p>
-            <ul>
-              <li><b>Input:</b> a 2 × 2 block on the diagonal, at a distance proportional to <i>x</i>.</li>
-              <li><b>Halting:</b> the run stops when the board stops changing.</li>
-              <li><b>Output:</b> the position of the leftmost isolated 2 × 2 block, read on the same scale.</li>
-            </ul>
-            <p>The <span class="m"><i>x</i> + <i>k</i></span> tasks were learned exactly, but the Game of Life was hard to train. A small change of the program changes the behaviour completely, so similar programs have unrelated fitness, and a genetic algorithm does no better than random search. The interface, based on isolated blocks, may also be too poor to use the full computational power of the Game of Life.</p>
+            <p>Conway's Game of Life is a two-dimensional cellular automaton with a fixed rule. Here only the program is searched: the positions of two <i>gliders</i>, small patterns that travel diagonally. The input and the output are 2 × 2 blocks on the diagonal, and the run stops when the board stops changing.</p>
+            <p><b>Result.</b> Trained on 0–10, the model computes <span class="m"><i>x</i> + <i>k</i></span> (for <i>k</i> = −2, −1, 1, 2, 5) exactly on 10–200. A parity-dependent <span class="m"><i>x</i> ± 1</span> was not learned (50% on test inputs). On CartPole it balanced the pole for 317 ± 122 of 500 steps over 20 new episodes; random actions reach about 20.</p>
+            <p>Training was hard: a small change of the program changes the behaviour completely, so a genetic algorithm did no better than random search. The interface, based on isolated blocks, may also use too little of what the Game of Life can compute.</p>
           </div>
-          <figure class="figure wide w-560"><canvas class="h-470" data-viz="gol" data-xs="2,5,9" role="img" aria-label="Game of Life board running the learned x + 2 program for x = 2, 5 and 9"></canvas><figcaption><b>GoL-EM, x + 2.</b> The learned two-glider program (top left) run until the board stops changing, for x = 2, 5 and 9. One grid square per integer along the diagonal. Initial state taken from the paper's figure; the run reproduces the paper's trace.</figcaption></figure>
-          <div class="prose">
-          </div>
+          <figure class="figure wide w-560"><canvas class="h-470" data-viz="gol" data-xs="2,5,9" role="img" aria-label="Game of Life board running the learned x + 2 program for x = 2, 5 and 9"></canvas><figcaption><b>x + 2 in the Game of Life.</b> The learned two-glider program (top left) run until the board stops changing, for x = 2, 5 and 9. One grid square per integer along the diagonal. Initial state taken from the paper's figure.</figcaption></figure>
         </section>
 
         <section class="post-section" id="continuous">
           <div class="prose">
             <h2>Continuous substrates</h2>
-            <p>The same framework applies when cells hold real numbers instead of a few discrete values. The paper tests two such models as controllers: at each time step of the environment, the observations are written into the state, the rule runs for a fixed number of steps, and an action is read out. The final state is kept for the next time step.</p>
-            <h3>CEM1D: a continuous lattice that balances a pole</h3>
-            <p>CartPole is a standard control task: push a cart left or right to keep a pole upright. The controller is a row of 19 real-valued cells with the update</p>
+            <p>The same framework works when cells hold real numbers. The paper tests two such models as controllers: at each time step of the environment, the observations are written into the state, the rule runs for a fixed number of steps, and an action is read out. The final state is kept for the next time step.</p>
+            <h3>CEM1D: a row of cells that balances a pole</h3>
+            <p>In CartPole a controller pushes a cart left or right to keep a pole upright. CEM1D is a row of 19 real-valued cells with the update</p>
             <p class="formula"><i>s</i><sub><i>j</i></sub> ← <i>s</i><sub><i>j</i></sub> + 0.1 (<i>a</i> <i>s</i><sub><i>j</i>−1</sub> + <i>b</i> <i>s</i><sub><i>j</i></sub> + <i>c</i> <i>s</i><sub><i>j</i>+1</sub> − 0.03 <i>s</i><sub><i>j</i></sub><sup>3</sup>)</p>
-            <p>Only the three coefficients are trained; the learned values are <span class="m"><i>a</i> = 0.796</span>, <span class="m"><i>b</i> = −0.319</span>, <span class="m"><i>c</i> = −1.628</span>. The four observations of the cart and pole overwrite four cells; the sign of the centre cell pushes the cart left or right. The lattice runs 30 steps per control step.</p>
-            <p>Result: 735 ± 107 steps out of 800 over 1000 new episodes. The learned rule carries values through the lattice as travelling signals. Leftward transport is stronger, so the angle inputs, right of the output cell, are used well, and the cart position, left of it, less well: most episodes end with the cart drifting off the track.</p>
+            <p>Only the three coefficients are trained (<span class="m"><i>a</i> = 0.796</span>, <span class="m"><i>b</i> = −0.319</span>, <span class="m"><i>c</i> = −1.628</span>). The four observations overwrite four cells, and the sign of the centre cell sets the push. Result: 735 ± 107 of 800 steps over 1000 new episodes. The rule carries values through the row as travelling signals; leftward transport is stronger, so the pole angle is used well and the cart position less well, and most episodes end with the cart drifting off the track.</p>
           </div>
-          <div class="figure-row cols-2">
-            <figure class="figure"><canvas class="h-300" data-viz="pulse" role="img" aria-label="Two impulse pairs in the learned CEM1D lattice: one travels left, the other right"></canvas><figcaption><b>Transport.</b> Two pairs of impulses under the learned rule, with no input: a pair with opposite signs travels left, a pair with equal signs travels right.</figcaption></figure>
-            <figure class="figure"><canvas class="h-300" data-viz="cem" role="img" aria-label="CEM1D lattice over time with inputs written every 30 steps"></canvas><figcaption><b>Inputs.</b> Random values written at the four input cells every 30 steps (vertical lines). Time runs left to right, cells top to bottom; red positive, blue negative.</figcaption></figure>
-          </div>
+          <figure class="figure wide w-640"><canvas class="h-300" data-viz="pulse" role="img" aria-label="Two impulse pairs in the learned CEM1D lattice: one travels left, the other right"></canvas><figcaption><b>Travelling signals.</b> Two pairs of impulses under the learned rule, with no input: a pair with opposite signs travels left, a pair with equal signs travels right.</figcaption></figure>
           <div class="prose">
             <h3>CEM2D: a fast and a slow field that adapt online</h3>
-            <p>Meta-Life is a two-dimensional world with resources. An agent senses them along three rays and sets its turning rate and speed. In the adaptive version, the resources switch between food (+1) and poison (−1) in phases of random length, and the two look the same. The agent has to taste a resource, remember the current phase, and then seek or avoid resources. The score is <span class="m">meta = (<i>G</i> − <i>B</i>) / (<i>G</i> + <i>B</i>)</span>, with <i>G</i> the food and <i>B</i> the poison collected: 0 means no adaptation, 1 perfect adaptation.</p>
-            <p>The controller is an 8 × 8 grid with two values per cell: a fast field <i>c</i> and a slow memory field <i>m</i>, which <i>c</i> writes into through a gate. Ten rule coefficients are shared by all cells. The positions and scales of four inputs (the three rays and the last reward) and two outputs, and the number of update steps per control step, are also learned: 35 parameters in all. The 128 state values are inherited: each control step starts from the previous final state, and mutation does not change them.</p>
+            <p>In Meta-Life an agent senses resources along three rays and sets its turning rate and speed. The resources switch between food and poison in phases of random length, and the two look the same, so the agent has to taste, remember the current phase, and then seek or avoid. The meta-score is 0 for no adaptation and 1 for perfect adaptation.</p>
+            <p>The controller is an 8 × 8 grid with a fast field <i>c</i> and a slow memory field <i>m</i>. It has 35 learned rule and interface parameters; its 128 state values are carried over from one control step to the next. Result: meta-score 0.714, against 0.822 for a small recurrent network with memory (117 parameters).</p>
           </div>
-          <figure class="figure wide w-640"><canvas class="h-280" data-viz="cem2d" role="img" aria-label="Fast field of the learned CEM2D model after food and after poison, with ports and the phase-memory cell"></canvas><figcaption><b>Learned strategy.</b> The fast field after food and after poison, with values read from the paper's figure. Outlined: inputs (I3 is the reward) and outputs (green). Circled: the cell that stores the phase. It is high after food, when the agent seeks resources, and low after poison, when it turns in place and avoids them.</figcaption></figure>
-          <div class="table-scroll w-680">
-            <table class="data">
-              <thead><tr><th></th><th>CEM2D</th><th>recurrent network with memory</th></tr></thead>
-              <tbody>
-                <tr><td>rule and interface parameters</td><td class="num">35</td><td class="num">117</td></tr>
-                <tr><td>state values</td><td class="num">128</td><td class="num">12</td></tr>
-                <tr><td>food only: food collected</td><td class="num">133</td><td class="num">146</td></tr>
-                <tr><td>food and poison: meta-score</td><td class="num">0.714</td><td class="num">0.822</td></tr>
-                <tr><td>meta-score, more than 6 steps after a contact</td><td class="num">0.699</td><td class="num">0.796</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <figure class="figure wide w-640"><canvas class="h-280" data-viz="cem2d" role="img" aria-label="Fast field of the learned CEM2D model after food and after poison, with ports and the phase-memory cell"></canvas><figcaption><b>Learned strategy.</b> The fast field after food and after poison, with values read from the paper's figure. Outlined: inputs (I3 is the reward) and outputs (green). Circled: the cell that stores the phase, high after food and low after poison.</figcaption></figure>
           <div class="prose">
             <p><b>Limits.</b> CartPole can be solved by a linear controller, and the Meta-Life tasks may be solvable by nearly linear policies on two time scales. Harder environments are needed before these results say anything about advantages over standard controllers.</p>
           </div>
@@ -321,9 +235,9 @@
             <ol>
               <li>Can one rule be evolved on many tasks so that, once it is frozen, new tasks are solved by changing only the program?</li>
               <li>Which search methods work when similar programs have unrelated fitness, as in the Game of Life?</li>
-              <li>Does the ratio of parameters to computation time, q = N<sub>params</sub> / T̄, set a trade-off between generalisation and ease of training? (See <a href="reasoning-models.html#h2">Iteration and reasoning</a>.)</li>
+              <li>Does the ratio of parameters to computation time set a trade-off between generalisation and ease of training? (See <a href="reasoning-models.html#h2">Iteration and reasoning</a>.)</li>
               <li>Can geometric grokking be measured, for example by how well space-time diagrams compress, and does it predict extrapolation?</li>
-              <li>In the adaptive controllers, does the inherited state carry function, or do the rule parameters simply adapt to it?</li>
+              <li>In the adaptive controllers, does the carried-over state do part of the computation, or do the rule parameters simply adapt to it?</li>
             </ol>
           </div>
         </section>
@@ -334,7 +248,7 @@
             <p>G. Bocchese, N. Giacobbo, E. Guichard, J. Wiles, A. Devireddy. <a href="https://arxiv.org/abs/2608.14019"><i>Emergent Models: Intelligence from Tiny Substrates</i></a>. arXiv:2608.14019, 2026. Full version.</p>
             <p>The same authors. <a href="https://doi.org/10.1162/ISAL.a.953"><i>Emergent Models: Machine Learning from Cellular Automata</i></a>. Proceedings of ALIFE 2026, MIT Press. Conference paper.</p>
             <p>Code and live demos: <a href="https://emergentcomputing.github.io/em-paper/">emergentcomputing.github.io/em-paper</a>.</p>
-          </div>
+            <details class="aside"><summary>BibTeX</summary>
           <div class="bib-block">
 <div class="bibtex-wrap"><button class="copy-btn" type="button" data-copy="bib-alife2026">copy</button>
 <pre class="bibtex" id="bib-alife2026">@inproceedings{bocchese2026alife,
@@ -358,7 +272,7 @@
   url           = {https://arxiv.org/abs/2608.14019}
 }</pre></div>
           </div>
-          <div class="prose">
+            </details>
           </div>
         </section>
 

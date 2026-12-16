@@ -382,6 +382,8 @@ table.data td.num { font-family: var(--mono); font-size: 13.5px; white-space: no
   .em-block canvas { height: 250px; }
   .em-block, .em-result, .sub { margin-top: 56px !important; }
   .figure-row, .figure-row.cols-2, .figure-row.cols-lu, .pins { grid-template-columns: 1fr; }
+  .figure-row.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .figure-row.trio canvas { height: 200px; }
   .pins { gap: 22px; }
   .pin { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 2px 16px; align-content: start; }
   .pin canvas { grid-row: 1 / span 3; height: 104px; margin: 0; border-bottom-width: 2px; }
@@ -411,7 +413,7 @@ table.data td.num { font-family: var(--mono); font-size: 13.5px; white-space: no
 @media (max-width: 560px) {
   .facts { gap: 12px 28px; }
   .facts dd { font-size: 25px; }
-  .multiples canvas { height: 170px; }
+  .multiples canvas, .figure-row.trio canvas { height: 170px; }
   .multiples .fig-cap { font-size: 12.5px; }
   .ca-panel [data-ca-restart], .ca-panel [data-ca-step], .ca-panel [data-ca-end], .ca-panel label:has(> [data-ca-speed]) { display: none; }
   .table-scroll { overflow-x: visible; }
