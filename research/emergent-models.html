@@ -73,12 +73,12 @@
     <div class="wrap">
       <a class="brand" href="../"><img src="../images/logo.png" alt="" width="30" height="30">Emergent Computing</a>
       <nav class="nav" aria-label="Main">
-        <a href="../#emergent-models">Emergent Models</a>
+        <a href="../#emergent-models"><span class="nav-long">Emergent </span>Models</a>
         <a href="./" aria-current="page">Research</a>
-        <a href="../#publications">Publications</a>
+        <a href="../#publications"><span class="nav-long">Publications</span><span class="nav-short">Papers</span></a>
         <a href="../#code">Code</a>
         <a href="../#people">People</a>
-        <a href="../#contact">Contact</a>
+        <a class="nav-extra" href="../#contact">Contact</a>
       </nav>
       <button class="mode-toggle" type="button" data-mode-toggle aria-label="Switch colour mode"><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg><svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg></button>
     </div>
@@ -105,7 +105,7 @@
           </ul>
         </aside>
 
-        <nav class="toc" aria-label="On this page">
+        <details class="toc-fold" open><summary>Contents</summary><nav class="toc" aria-label="On this page">
           <a href="#model">The model</a>
           <a href="#iteration">Why iterate</a>
           <a href="#universality">Latent universality</a>
@@ -115,7 +115,7 @@
           <a href="#continuous">Continuous substrates</a>
           <a href="#open">Open questions</a>
           <a href="#cite">Cite</a>
-        </nav>
+        </nav></details>
 
         <section class="post-section" id="model">
           <div class="prose">
@@ -191,7 +191,7 @@
             <h2>Latent universality</h2>
             <p>A Turing-complete system can run any program, but each algorithm may need its own way of writing the input. <b>Latent universality</b> is a stricter property of a whole Emergent Model, interface included: the rule, the halting condition, the encoder and the decoder are fixed, and changing the program alone is enough to compute any computable function.</p>
             <p class="theorem"><b>Theorem (latent universality).</b> There is an Emergent Model with a fixed rule, a fixed halting condition and a fixed interface on binary strings such that every partial computable function <span class="m"><i>g</i> : {0,1}* ⇀ {0,1}*</span> is computed by some finite program <i>p</i>. <i>Partial</i> means that the function may be undefined for some inputs; there, the model never halts.</p>
-            <p><b>Proof idea.</b> Take a universal Turing machine whose program and input occupy separate regions of the tape. The initial state is then the program next to the encoded input, <span class="m"><i>p</i> <svg class="op" viewBox="0 0 10 10" role="img" aria-label="⊕"><circle cx="5" cy="5" r="4.3"/><path d="M5 0.7v8.6M0.7 5h8.6"/></svg> <i>E</i>(<i>x</i>)</span>, and the encoder never needs to know the program. A lemma extends the result to Conway's Game of Life, using Rendell's universal Turing machine built inside it.</p>
+            <details class="aside"><summary>Proof idea</summary><p>Take a universal Turing machine whose program and input occupy separate regions of the tape. The initial state is then the program next to the encoded input, <span class="m"><i>p</i> <svg class="op" viewBox="0 0 10 10" role="img" aria-label="⊕"><circle cx="5" cy="5" r="4.3"/><path d="M5 0.7v8.6M0.7 5h8.6"/></svg> <i>E</i>(<i>x</i>)</span>, and the encoder never needs to know the program. A lemma extends the result to Conway's Game of Life, using Rendell's universal Turing machine built inside it.</p></details>
             <p><b>Why the split matters for learning.</b> The interface fixes only where the input is written and where the output is read. Which function is computed is decided by the program alone. A search can therefore move between tasks by changing programs, without changing the rule or the interface.</p>
             <p><b>What it does not say.</b> Programs are finite strings, so enumerating or sampling them at random eventually finds one for any computable function; the paper states this as a lemma on searchability. That is a statement of existence only: the search can take arbitrarily long. None of the models in the experiments is shown to be latent-universal, and no experimental result depends on the theorem. Concrete machines of this kind are the subject of <a href="lu-machines.html">Latent-universal machines</a>.</p>
           </div>

@@ -36,7 +36,7 @@ Every page in `research/` (pinned articles and dated posts) has the same structu
 ```text
 post-head     link back to Research, title, one-paragraph lede, meta line (status, type, dates, reading time)
 key           "In short": 3 to 5 one-sentence points, facts first
-toc           links to the sections
+toc           links to the sections, inside <details class="toc-fold" open> (closed on phones by script.js)
 post-section  one <section class="post-section" id="..."> per h2; prose in .prose, figures and tables between
 post-foot     related articles, glossary link, contact
 post-nav      back to all research
@@ -45,6 +45,8 @@ post-nav      back to all research
 Head: title `Name — Emergent Computing`, description, canonical, Open Graph with `images/og.png`, BlogPosting JSON-LD.
 Maths: inline `<span class="m">`, display `<p class="formula">`, both in STIX Two Text loaded as a character subset;
 add any new maths character to the `&text=` list of the STIX link on every page.
+Proofs and side notes: `<details class="aside"><summary>Proof idea</summary><p>…</p></details>`.
+Tables (`table.data` with a `<thead>`) turn into stacked rows on phones; script.js labels each cell from its column heading.
 
 ## Adding a research post
 

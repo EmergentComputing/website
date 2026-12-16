@@ -340,14 +340,14 @@
         const k = ease((u - 0.5) / 0.8), y = top - 30 + k * 30;
         if (u > 0.5) { ctx.fillStyle = c.red; ctx.fillRect(xIn - cell / 2, y, cell - 1, cell - 1); }
       }
-      text(ctx, "s₀", ox - 10, top + cell * 0.8, c.ink, "right", MATH);
+      text(ctx, "start", ox - 10, top + cell * 0.8, c.ink2, "right", undefined, Math.max(20, ox - 14));
       arrow(ctx, xOrg, top - 22, xIn, top - 22, c.red);
       text(ctx, `x = ${run.x}`, (xOrg + xIn) / 2, top - 30, c.red, "center", MATH);
       if (u < tIn + 0.8) { ctx.strokeStyle = c.red; ctx.lineWidth = 1.5; ctx.strokeRect(ox - 3, top - 3, run.cols * cell + 6, cell + 6); }
       if (rows > 0) {
         const ax = ox + run.cols * cell + 18, yb = top + (rows + 0.5) * cell;
         arrow(ctx, ax, top + cell / 2, ax, Math.max(yb, top + cell * 1.5), c.ink3, 1.2);
-        text(ctx, rows >= R - 1 ? `T = ${run.steps}` : `f ×${rows}`, ax + 8, Math.max(yb, top + cell * 1.5), c.ink2, "left", MATH);
+        text(ctx, rows >= R - 1 ? `halt, ${run.steps} steps` : `${rows} steps`, ax + 8, Math.max(yb, top + cell * 1.5), c.ink2, "left", undefined, Math.max(30, w - ax - 6));
       }
       let phase = u < tIn + 0.8 ? 1 : rows < R - 1 ? 2 : 3;
       if (rows >= R - 1) {
@@ -602,10 +602,23 @@
     });
   }
 
+  // Articles on phones: close the contents list, label table cells for the stacked layout.
+  function setupArticle() {
+    const phone = window.matchMedia("(max-width: 860px)").matches;
+    if (phone) document.querySelectorAll("details.toc-fold").forEach((d) => { d.open = false; });
+    document.querySelectorAll("table.data").forEach((t) => {
+      const heads = [...t.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+      t.querySelectorAll("tbody tr").forEach((tr) => {
+        [...tr.children].forEach((td, i) => { if (heads[i]) td.setAttribute("data-label", heads[i]); });
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
     setupMode();
     setupCopy();
+    setupArticle();
     setupFigures();
     setupHero();
     document.querySelectorAll("[data-explorer]").forEach(setupExplorer);
