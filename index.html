@@ -4,23 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){var m;try{m=localStorage.getItem("ec-mode");}catch(e){}if(m!=="light"&&m!=="dark"){m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.mode=m;})();</script>
-  <title>Emergent Computing — Emergent Models: machine learning from cellular automata</title>
-  <meta name="description" content="Emergent Computing is a research lab studying how computation and intelligence emerge from simple dynamical systems that are evolved rather than designed. Main work: Emergent Models, machine-learning models that compute by running a cellular automaton or another simple dynamical system.">
+  <title>Emergent Computing — machine learning from cellular automata</title>
+  <meta name="description" content="Research lab studying how computation and intelligence emerge from simple rules. Main work: Emergent Models, machine learning from cellular automata.">
   <meta name="author" content="Emergent Computing">
   <link rel="canonical" href="https://emergentcomputing.org/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Emergent Computing">
   <meta property="og:url" content="https://emergentcomputing.org/">
-  <meta property="og:title" content="Emergent Computing — Emergent Models: machine learning from cellular automata">
-  <meta property="og:description" content="Emergent Computing is a research lab studying how computation and intelligence emerge from simple dynamical systems that are evolved rather than designed. Main work: Emergent Models, machine-learning models that compute by running a cellular automaton or another simple dynamical system.">
+  <meta property="og:title" content="Emergent Computing — machine learning from cellular automata">
+  <meta property="og:description" content="Research lab studying how computation and intelligence emerge from simple rules. Main work: Emergent Models, machine learning from cellular automata.">
   <meta property="og:image" content="https://emergentcomputing.org/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" type="image/png" href="images/logo.png">
-  <link rel="apple-touch-icon" href="images/logo.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
@@ -130,7 +133,7 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="./"><img src="images/logo.png" alt="" width="30" height="30">Emergent Computing</a>
+      <a class="brand" href="./"><img src="images/logo-64.png" alt="" width="30" height="30">Emergent Computing</a>
       <nav class="nav" aria-label="Main">
         <a href="#emergent-models"><span class="nav-long">Emergent </span>Models</a>
         <a href="research/">Research</a>
@@ -164,7 +167,7 @@
 
           <div class="ca-panel" aria-label="EM43 controls">
             <div class="ca-row">
-              <span class="ca-title">EM43 · live</span>
+              <span class="ca-title">EM43</span>
               <label>task
                 <select data-ca-task aria-label="Task">
                   <option value="plus1">x + 1</option>
@@ -247,12 +250,12 @@
         <ul class="items substrates">
           <li><span class="name">Game of Life</span><p class="desc">Conway's rule stays fixed; only the positions of two gliders are searched. Learns x + k exactly up to x = 200 after training on x ≤ 10. Random search does about as well as the genetic algorithm.</p></li>
           <li><span class="name">CEM1D</span><p class="desc">A one-dimensional automaton with continuous-valued cells. Balances CartPole for 735 ± 107 of 800 steps.</p></li>
-          <li><span class="name">CEM2D · Meta-Life</span><p class="desc">A two-dimensional grid that controls an agent: it forages food, avoids poison, and adapts online when the two swap roles.</p></li>
+          <li><span class="name">CEM2D (Meta-Life)</span><p class="desc">A two-dimensional grid that controls an agent: it forages food, avoids poison, and adapts online when the two swap roles.</p></li>
         </ul>
         <div class="link-row em-links">
           <a href="research/emergent-models.html">Full article</a>
-          <a href="https://arxiv.org/abs/2608.14019">Paper · arXiv 2608.14019</a>
-          <a href="https://doi.org/10.1162/ISAL.a.953">ALIFE 2026 · MIT Press</a>
+          <a href="https://arxiv.org/abs/2608.14019">Paper (arXiv 2608.14019)</a>
+          <a href="https://doi.org/10.1162/ISAL.a.953">ALIFE 2026, MIT Press</a>
           <a href="https://emergentcomputing.github.io/em-paper/">Code and live demos</a>
         </div>
       </div>
@@ -356,7 +359,7 @@
           <li><span class="name">EM43</span><p class="desc">1D cellular automaton with 4 states that learns integer functions.</p><span class="links"><a href="https://github.com/EmergentComputing/exp-em43">code</a><a href="https://emergentcomputing.github.io/em43demo/">demo</a></span></li>
           <li><span class="name">GoL-EM</span><p class="desc">Game of Life with a fixed rule: arithmetic and CartPole.</p><span class="links"><a href="https://github.com/EmergentComputing/em-exp-gol-cem1d">code</a><a href="https://emergentcomputing.github.io/gol-arithm-demo/">arithmetic demo</a><a href="https://emergentcomputing.github.io/gol-cp-demo/">CartPole demo</a></span></li>
           <li><span class="name">CEM1D</span><p class="desc">Continuous 1D automaton that balances CartPole.</p><span class="links"><a href="https://github.com/EmergentComputing/em-exp-gol-cem1d">code</a><a href="https://emergentcomputing.github.io/cem1d-demo/">demo</a></span></li>
-          <li><span class="name">CEM2D · Meta-Life</span><p class="desc">Continuous 2D grid that forages food and avoids poison.</p><span class="links"><a href="https://emergentcomputing.github.io/metalife-demo/">demo</a></span></li>
+          <li><span class="name">CEM2D (Meta-Life)</span><p class="desc">Continuous 2D grid that forages food and avoids poison.</p><span class="links"><a href="https://emergentcomputing.github.io/metalife-demo/">demo</a></span></li>
           <li><span class="name">LUTM-1</span><p class="desc">One-tape Turing machine with 150 states and 16 symbols; simulators and search.</p><span class="links"><a href="https://github.com/EmergentComputing/LUTM-1">code</a></span></li>
           <li><span class="name">LUTM-6</span><p class="desc">Two-tape machine with 9 states and a read-only program tape.</p><span class="links"><a href="https://github.com/EmergentComputing/LUTM-6">code</a></span></li>
           <li><span class="name">LUTM-6 and LU-A simulators</span><p class="desc">Step-through simulators that run in the browser.</p><span class="links"><a href="https://github.com/BoccheseGiacomo/lu-sim">code</a><a href="https://bocchesegiacomo.github.io/lu-sim/">demo</a></span></li>
@@ -375,7 +378,7 @@
             <img src="images/team/giacomo.jpg" alt="Giacomo Bocchese" width="320" height="320" loading="lazy">
             <div class="person-body">
               <h3>Giacomo Bocchese</h3>
-              <p class="role">Founder · also Wolfram Institute</p>
+              <p class="role">Founder; also at the Wolfram Institute</p>
               <p class="bio">Machine-learning researcher. Emergent Models, latent-universal machines, evolutionary search.</p>
               <ul class="person-links">
                 <li><a href="https://github.com/BoccheseGiacomo">GitHub</a></li>
@@ -386,7 +389,7 @@
             <img src="images/team/nicola.jpg" alt="Nicola Giacobbo" width="320" height="320" loading="lazy">
             <div class="person-body">
               <h3>Nicola Giacobbo</h3>
-              <p class="role">Co-founder · research</p>
+              <p class="role">Co-founder, research</p>
               <p class="bio">Astrophysicist, postdoctoral researcher at the University of Padova. PhD on compact-object binaries and gravitational-wave sources; scientific software.</p>
               <ul class="person-links">
                 <li><a href="https://scholar.google.com/citations?user=yzQ1tT8AAAAJ">Google Scholar</a></li>
@@ -398,7 +401,7 @@
             <img src="images/team/akshaj.jpg" alt="Akshaj Devireddy" width="320" height="320" loading="lazy">
             <div class="person-body">
               <h3>Akshaj Devireddy</h3>
-              <p class="role">Affiliate researcher · Wolfram Institute</p>
+              <p class="role">Affiliate researcher, Wolfram Institute</p>
               <p class="bio">Emergent computation in simple programs, cellular-automaton-based AI, complexity measures; philosophy of mind.</p>
               <ul class="person-links">
                 <li><a href="https://wolframinstitute.org/people/akshaj-devireddy">Wolfram Institute</a></li>
@@ -436,7 +439,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="brand" href="./"><img src="images/logo.png" alt="" width="26" height="26">Emergent Computing</a>
+      <a class="brand" href="./"><img src="images/logo-64.png" alt="" width="26" height="26">Emergent Computing</a>
       <nav aria-label="Footer">
         <a href="#emergent-models">Emergent Models</a>
         <a href="research/">Research</a>

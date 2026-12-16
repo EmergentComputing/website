@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>(function(){var m;try{m=localStorage.getItem("ec-mode");}catch(e){}if(m!=="light"&&m!=="dark"){m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.mode=m;})();</script>
   <title>Iteration and reasoning — Emergent Computing</title>
-  <meta name="description" content="Looped transformers, adaptive computation time, recurrent and recursive networks, neural cellular automata and Emergent Models: what iteration buys, and four hypotheses to test.">
+  <meta name="description" content="Looped transformers, adaptive computation time, recurrent networks, neural cellular automata and Emergent Models: what iteration buys, four hypotheses.">
   <meta name="author" content="Emergent Computing">
   <link rel="canonical" href="https://emergentcomputing.org/research/reasoning-models.html">
 
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="Emergent Computing">
   <meta property="og:url" content="https://emergentcomputing.org/research/reasoning-models.html">
   <meta property="og:title" content="Iteration and reasoning">
-  <meta property="og:description" content="Looped transformers, adaptive computation time, recurrent and recursive networks, neural cellular automata and Emergent Models: what iteration buys, and four hypotheses to test.">
+  <meta property="og:description" content="Looped transformers, adaptive computation time, recurrent networks, neural cellular automata and Emergent Models: what iteration buys, four hypotheses.">
   <meta property="og:image" content="https://emergentcomputing.org/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,11 @@
   <meta property="article:modified_time" content="2026-12-16">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
@@ -33,7 +37,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Iteration and reasoning: looped transformers, adaptive computation time and Emergent Models",
-  "description": "Looped transformers, adaptive computation time, recurrent and recursive networks, neural cellular automata and Emergent Models: what iteration buys, and four hypotheses to test.",
+  "description": "Looped transformers, adaptive computation time, recurrent networks, neural cellular automata and Emergent Models: what iteration buys, four hypotheses.",
   "datePublished": "2026-10-27",
   "dateModified": "2026-12-16",
   "url": "https://emergentcomputing.org/research/reasoning-models.html",
@@ -65,7 +69,7 @@
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../"><img src="../images/logo.png" alt="" width="30" height="30">Emergent Computing</a>
+      <a class="brand" href="../"><img src="../images/logo-64.png" alt="" width="30" height="30">Emergent Computing</a>
       <nav class="nav" aria-label="Main">
         <a href="../#emergent-models"><span class="nav-long">Emergent </span>Models</a>
         <a href="./" aria-current="page">Research</a>
@@ -147,25 +151,25 @@
             <h2>Four hypotheses</h2>
           </div>
           <section class="hypothesis" id="h1">
-            <p class="label">H1 · iteration</p>
+            <p class="label">H1: iteration</p>
             <h3>Iteration is what enables extrapolation</h3>
             <p>Applying one update rule an input-dependent number of times lets a model represent rules that hold beyond the training range. A single forward pass of fixed depth can only interpolate within it. The looped-transformer and recurrent-network results above are consistent with this, but none isolates it.</p>
             <p><b>Test.</b> The same architecture and parameter count, fixed depth against looped with adaptive halting, on arithmetic and string tasks. Measure accuracy as a function of input length beyond the training range.</p>
           </section>
           <section class="hypothesis" id="h2">
-            <p class="label">H2 · parameters per step</p>
+            <p class="label">H2: parameters per step</p>
             <h3>The ratio <span class="m"><i>q</i> = <i>N</i><sub>params</sub> / <i>T̄</i></span> trades generalisation against ease of training</h3>
             <p><span class="m"><i>N</i><sub>params</sub></span> is the size of the model in bits; <span class="m"><i>T̄</i></span> is the mean number of update steps per prediction. A low <span class="m"><i>q</i></span> forces a short description that runs for a long time, which favours compressed, rule-like solutions. It also makes search harder: each parameter is reused at every step, so small changes compound and the fitness landscape becomes rugged. Large feed-forward networks are the high-<span class="m"><i>q</i></span> limit: many parameters, no iteration.</p>
             <p><b>Test.</b> On EM43 and LU-machine tasks, and on looped transformers, vary the program or model size and the time budget. Measure extrapolation accuracy and search cost (evaluations until the first exact solution). Prediction: as <span class="m"><i>q</i></span> falls, both rise.</p>
           </section>
           <section class="hypothesis" id="h3">
-            <p class="label">H3 · locality</p>
+            <p class="label">H3: locality</p>
             <h3>Locality is an inductive bias separate from iteration</h3>
             <p>A rule that sees only neighbouring cells helps length generalisation on tasks with local structure, and hurts tasks that must move information across the whole input. Early evidence: in NCPU-EM-1D, copy, shifts and increment stay near 100% at 26 bits after training on 16, while reverse falls to 1%. The Neural GPU is local and generalises on addition and multiplication, so locality alone is not the obstacle; what matters is what the rule must learn.</p>
             <p><b>Test.</b> Looped transformers with attention restricted to a sliding window against full attention, both with adaptive halting, on the same tasks.</p>
           </section>
           <section class="hypothesis" id="h4">
-            <p class="label">H4 · storage and computation</p>
+            <p class="label">H4: storage and computation</p>
             <h3>Facts and procedures need different models</h3>
             <p>Factual knowledge is largely incompressible and needs storage capacity; procedures are compressible. Large models suit retrieval, small iterated models suit procedures. One architecture to test: a large model that hands procedure-like subproblems to a small, iterated core.</p>
             <p><b>Test.</b> Tasks that mix retrieval with multi-step computation, comparing a single model with a model plus an iterated core at equal compute.</p>
@@ -212,7 +216,7 @@
         </section>
 
         <footer class="post-foot">
-          <p><b>Related:</b> <a href="emergent-models.html#iteration">Why iterate, in Emergent Models</a> · <a href="ncpu-em.html">NCPU-EM</a> · <a href="parallel-hardware.html">Local rules on parallel hardware</a></p>
+          <p class="related"><b>Related</b> <a href="emergent-models.html#iteration">Why iterate, in Emergent Models</a> <a href="ncpu-em.html">NCPU-EM</a> <a href="parallel-hardware.html">Local rules on parallel hardware</a></p>
           <p>Terms are defined in the <a href="glossary.html">glossary</a>. Questions and corrections: <a href="mailto:info@emergentcomputing.org">info@emergentcomputing.org</a>.</p>
         </footer>
       </article>
@@ -224,7 +228,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <a class="brand" href="../"><img src="../images/logo.png" alt="" width="26" height="26">Emergent Computing</a>
+      <a class="brand" href="../"><img src="../images/logo-64.png" alt="" width="26" height="26">Emergent Computing</a>
       <nav aria-label="Footer">
         <a href="../#emergent-models">Emergent Models</a>
         <a href="./">Research</a>

@@ -6,24 +6,57 @@
   <script>(function(){var m;try{m=localStorage.getItem("ec-mode");}catch(e){}if(m!=="light"&&m!=="dark"){m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.mode=m;})();</script>
   <meta name="robots" content="noindex">
   <title>Page not found — Emergent Computing</title>
-  <link rel="icon" type="image/png" href="/images/logo.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#f3f4f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/"><img src="/images/logo.png" alt="" width="30" height="30">Emergent Computing</a>
+      <a class="brand" href="/"><img src="/images/logo-64.png" alt="" width="30" height="30">Emergent Computing</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/#emergent-models"><span class="nav-long">Emergent </span>Models</a>
+        <a href="/research/">Research</a>
+        <a href="/#publications"><span class="nav-long">Publications</span><span class="nav-short">Papers</span></a>
+        <a href="/#code">Code</a>
+        <a href="/#people">People</a>
+        <a class="nav-extra" href="/#contact">Contact</a>
+      </nav>
+      <button class="mode-toggle" type="button" data-mode-toggle aria-label="Switch colour mode"><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"/></svg><svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg></button>
     </div>
   </header>
-  <main class="wrap">
+  <main id="main" class="wrap">
     <header class="page-head">
-      <p class="kicker">404</p>
       <h1>Page not found</h1>
       <p class="lede">The address does not match any page. Try the <a href="/">home page</a> or the <a href="/research/">research pages</a>.</p>
     </header>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/images/logo-64.png" alt="" width="26" height="26">Emergent Computing</a>
+      <nav aria-label="Footer">
+        <a href="/#emergent-models">Emergent Models</a>
+        <a href="/research/">Research</a>
+        <a href="/research/glossary.html">Glossary</a>
+        <a href="/#publications">Publications</a>
+        <a href="https://github.com/EmergentComputing">GitHub</a>
+        <a href="https://discord.gg/srwdnJgEMH">Discord</a>
+        <a href="mailto:info@emergentcomputing.org">info@emergentcomputing.org</a>
+      </nav>
+      <p>© <span data-year>2026</span> Emergent Computing. No cookies, no analytics.</p>
+    </div>
+  </footer>
+
+  <script src="/viz.js"></script>
+  <script src="/script.js"></script>
 </body>
 </html>

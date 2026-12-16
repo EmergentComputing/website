@@ -6,3 +6,5 @@ https://www.emergentcomputing.org/* https://emergentcomputing.org/:splat 301!
 /applied-research.html    /research/applied-research.html    301
 /blog                     /research/                         301
 /blog/*                   /research/:splat                   301
+/README.md                /404.html                          404!
+/.nojekyll                /404.html                          404!

@@ -211,7 +211,7 @@
       const { ctx, w, h } = VZ.fit(cv), D = VZ.CEM2D, col = diverging(c), cm = cv.dataset.fields === "cm";
       ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h);
       const gap = 30, s = Math.min((w - gap - 24) / 16, (h - 72) / 8), ox0 = (w - 16 * s - gap) / 2, oy = Math.max(8, (h - 8 * s - 60) / 2);
-      const panels = cm ? [["c · fast activation", D.c], ["m · slow memory", D.m]] : [["after food", D.food], ["after poison", D.poison]];
+      const panels = cm ? [["c, fast activation", D.c], ["m, slow memory", D.m]] : [["after food", D.food], ["after poison", D.poison]];
       panels.forEach(([name, F], k) => {
         const ox = ox0 + k * (8 * s + gap), vmax = cm ? Math.max(...F.flat().map(Math.abs)) : 3.6;
         for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { ctx.fillStyle = col(F[i][j], vmax); ctx.fillRect(ox + j * s + 0.5, oy + i * s + 0.5, s - 1, s - 1); }
@@ -252,7 +252,7 @@
       });
       text(ctx, "op", ox - 22, top - 12, c.ink3, "center");
       text(ctx, `x = ${x}`, ox, top - 12, c.red, "left", MATH);
-      text(ctx, `y = ${run.y}  ·  ${R.length - 1} ops executed`, ox, top + R.length * cs + 22, c.red, "left", MATH);
+      text(ctx, `y = ${run.y}, ${R.length - 1} ops executed`, ox, top + R.length * cs + 22, c.red, "left", MATH);
     },
 
     // NCPU-EM-1D: the input/output channel over time for two tasks (weights loaded on demand).
@@ -510,9 +510,9 @@
     function readout() {
       const task = VZ.EM43[run.key], done = k >= run.steps;
       const range = run.x > 30 ? "outside the training range (x ≤ 30)" : "inside the training range";
-      out.innerHTML = `<span class="readout-line">step <b>${k}</b> / ${run.steps}</span> · ` +
+      out.innerHTML = `<span class="readout-line">step <b>${k}</b> / ${run.steps}, ` +
         (done ? `output <b>${run.y}</b> <span class="${run.ok ? "ok" : "bad"}">${run.ok ? "✓" : "✗"}</span> (${task.label} = ${task.f(run.x)})` : "running…") +
-        ` · ${range}`;
+        `, ${range}</span>`;
     }
 
     function draw() {
@@ -581,7 +581,7 @@
       drawEM43(ctx, run, { x: 10, y: 10, w: w - 20, h: h - 20 }, c);
       const task = VZ.EM43[run.key];
       out.innerHTML = `${task.label} at x = ${run.x} → ${run.y ?? "no output"} ` +
-        `<span class="${run.ok ? "ok" : "bad"}">${run.ok ? "✓ correct" : `✗ expected ${task.f(run.x)}`}</span> · ${run.steps} steps · ` +
+        `<span class="${run.ok ? "ok" : "bad"}">${run.ok ? "✓ correct" : `✗ expected ${task.f(run.x)}`}</span>, ${run.steps} steps, ` +
         (run.x > 30 ? "outside the training range" : "inside the training range");
     };
     sel.addEventListener("change", () => { compute(); draw(); });

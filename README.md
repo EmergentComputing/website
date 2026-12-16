@@ -80,3 +80,10 @@ with their conditions, keep limitations visible, label untested ideas as hypothe
 Brand: the logo's violet and sky blue. Data: EM43 cell colours (ink, red marker, blue halting, green origin).
 Research lines: `--c-em`, `--c-lutm`, `--c-nca`, `--c-reason`, `--c-hw`, used for accents on pinned posts
 and in figures. All tokens are defined twice in `style.css` (light, then `html[data-mode="dark"]`).
+
+## Headers and security
+
+`_headers` sets the security headers and a Content-Security-Policy. The policy allows one inline script, the
+colour-mode snippet at the top of every page, by its SHA-256 hash. If that snippet changes, recompute the hash
+(`sha256` of the script text, base64) and update `_headers`, or the page loses its saved colour mode.
+Icons: `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png`; the header logo is `images/logo-64.png`.
