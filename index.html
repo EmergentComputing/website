@@ -59,7 +59,7 @@
         "name": "Giacomo Bocchese",
         "jobTitle": "Founder",
         "affiliation": [{ "@id": "https://emergentcomputing.org/#organization" }, { "@type": "Organization", "name": "Wolfram Institute", "url": "https://wolframinstitute.org/" }],
-        "sameAs": ["https://github.com/BoccheseGiacomo"]
+        "sameAs": ["https://github.com/BoccheseGiacomo", "https://www.linkedin.com/in/giacomo-bocchese-44a45a257/"]
       },
       {
         "@type": "Person",
@@ -151,18 +151,20 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1>Intelligence should <em>emerge</em> from simple rules</h1>
-          <p class="lede">We study how computation and intelligence emerge from simple dynamical systems, rather than from large, hand-designed architectures. Algorithms and models should be evolved, not designed. At most, a minimal core is designed and the rest is evolved. In nature, intelligence arose through evolution, from simple physical rules. Can the same happen in the artificial world?</p>
+          <p class="lede">We study how computation and intelligence emerge from simple dynamical systems, aiming for models that generalise better with fewer parameters.</p>
+          <p class="lede">Algorithms and models should be evolved, not designed: in nature, intelligence arose through evolution, from simple physical rules that are general enough to allow universal computation.</p>
+          <p class="lede">Can the same happen in the artificial world?</p>
           <div class="cta">
             <a class="btn btn-ghost" href="research/">Research</a>
             <a class="btn btn-ghost" href="#publications">Papers</a>
-            <a class="btn" href="https://discord.gg/srwdnJgEMH">Join our Discord →</a>
+            <a class="btn btn-primary" href="https://discord.gg/srwdnJgEMH">Join our Discord →</a>
           </div>
         </div>
 
         <div class="hero-side">
           <figure class="hero-fig">
             <canvas data-ca-canvas role="img" aria-label="Space-time diagram of the EM43 cellular automaton computing the selected function, one time step per row"></canvas>
-            <figcaption>Cellular automaton EM43 computing arithmetic functions, with the input encoded in the initial condition. Time runs downward.</figcaption>
+            <figcaption><a href="#em43">A 4-state cellular automaton</a> evolved to compute simple arithmetic functions.</figcaption>
           </figure>
 
           <div class="ca-panel" aria-label="EM43 controls">
@@ -188,7 +190,6 @@
               <button type="button" data-ca-random>random x &gt; 30</button>
             </div>
             <div class="ca-row" data-ca-readout aria-live="polite"></div>
-            <div class="ca-row legend"><span><i style="background:var(--ink)"></i>active</span><span><i style="background:var(--red)"></i>input / output</span><span><i style="background:var(--blue)"></i>halting</span><span><i style="background:var(--green)"></i>origin</span></div>
           </div>
         </div>
       </div>
@@ -196,10 +197,14 @@
 
     <section class="section" id="emergent-models">
       <div class="wrap">
-        <h2>Emergent Models</h2>
+        <div class="section-head">
+          <h2>Emergent Models</h2>
+          <a class="section-link" href="research/emergent-models.html">Read the full article →</a>
+        </div>
         <div class="intro">
-          <p>An Emergent Model computes by running a simple dynamical system, such as a cellular automaton: a row of cells, all updated by the same local rule. The input is written into the cells, the rule is applied step after step, and the model stops when a halting condition holds. The output is read from the final cells. Larger inputs can take more steps (adaptive computation time).</p>
-          <p><b>EM43</b> is one instance: a one-dimensional cellular automaton with 4 cell values. The figure shows it computing 2x for x = 9.</p>
+          <p>An Emergent Model computes a function by iterating a simple dynamical system in time, such as a cellular automaton. The system starts from the input together with a conditioning configuration called the <i>program</i>. The dynamics then run freely, for a number of steps that the model decides itself through a halting condition. The output is decoded from the halted configuration.</p>
+          <p>In <a href="https://arxiv.org/abs/2608.14019">our paper</a> we show that this is enough for glimpses of intelligent behaviour, and that it allows extrapolation beyond the training data.</p>
+          <p id="em43"><b>EM43</b> is one instance: a one-dimensional cellular automaton with 4 cell values on a self-extending tape. With 70 parameters (140 bits) it computes <span class="m"><i>x</i> + 1</span>, <span class="m">2<i>x</i></span>, <span class="m">round(<i>x</i>/3)</span>, <span class="m"><i>x</i> mod 4</span> (a discrete sine) and <span class="m"><i>x</i>⋅(1 + <i>x</i> mod 2)</span>.<br>It is trained on the range <span class="m">[0, 30]</span> and extrapolates exactly on every input tested (up to several thousand), in every training run (<a href="research/emergent-models.html#em43">results</a>). The figure below shows it computing 2<i>x</i> for <i>x</i> = 9.</p>
         </div>
 
         <div class="em-how" data-phases>
@@ -208,32 +213,31 @@
             <figcaption>EM43 computing 2x for x = 9, one row per time step.</figcaption>
           </figure>
           <ol class="em-steps">
-            <li data-phase="1"><h3>Encode</h3><p>The input is written into the initial state, next to a learned pattern called the <i>program</i>. In EM43, x is a red cell placed x cells right of the origin (green line).</p></li>
-            <li data-phase="2"><h3>Iterate</h3><p>One fixed local rule updates every cell from itself and its two neighbours, all cells at once, again and again. In EM43 the rule is a lookup table over the 64 possible neighbourhoods.</p></li>
-            <li data-phase="3"><h3>Halt</h3><p>After every step, a condition on the whole state decides whether to stop, so larger inputs can take more steps. EM43 stops when blue cells are at least half of the non-blank cells.</p></li>
+            <li data-phase="1"><h3>Encode</h3><p>The input is written into the initial state, next to a learned pattern called the <i>program</i>, which is the same for all inputs of a task. In EM43, x is a red cell placed x cells right of the origin (green line).</p></li>
+            <li data-phase="2"><h3>Iterate</h3><p>One fixed local rule updates every cell from itself and its two immediate neighbours. In EM43 the rule is a lookup table over the 64 possible neighbourhoods. The rule is iterated until a halting condition holds.</p></li>
+            <li data-phase="3"><h3>Halt</h3><p>After every step, a boolean condition on the whole state decides whether to stop, so larger inputs and more complex tasks can use more steps (adaptive computation time). EM43 stops when blue cells are at least half of the non-blank cells.</p></li>
             <li data-phase="4"><h3>Decode</h3><p>The output is read from the final state. In EM43, y is the distance of the rightmost red cell from the origin.</p></li>
           </ol>
         </div>
-        <p class="training-note"><b>Training.</b> In EM43, a genetic algorithm searches for the program, a finite portion of the initial state, and optionally the rule. Only the decoded output is scored; the steps in between are never supervised.</p>
 
         <div class="em-block">
           <div>
             <h3>Why iterate</h3>
-            <p>A feed-forward network does the same amount of computation for every input. Trained on <span class="m">sin <i>x</i></span> over <span class="m">[0, 4π]</span>, it fits the data and fails outside it (red). With common activation functions, no fixed-depth network can approximate <span class="m">sin <i>x</i></span> on an unbounded domain (<a href="https://doi.org/10.1016/j.neunet.2024.106181">van Nuland, 2024</a>).</p>
-            <p>A looped model applies one rule an input-dependent number of times, so it can learn a procedure that generates the function and keep working outside the training range (blue). Under suitable conditions, recurrent networks can compute any computable function (<a href="https://doi.org/10.1006/jcss.1995.1013">Siegelmann and Sontag, 1995</a>). An Emergent Model is a looped model: it iterates until its halting condition holds.</p>
+            <p>A feed-forward network applies the same amount of computation to every input and every task, so it cannot learn general algorithmic procedures.</p>
+            <p>For example, a network with sigmoid activations trained on <span class="m">sin <i>x</i></span> over <span class="m">[0, 4π]</span> fits the training range closely but fails outside it (red). With common activation functions, no fixed-depth network can approximate <span class="m">sin <i>x</i></span>, <span class="m"><i>e</i><sup><i>x</i></sup></span> and many other functions on an unbounded domain (<a href="https://doi.org/10.1016/j.neunet.2024.106181">van Nuland, 2024</a>). The universal approximation theorem for neural networks holds only on compact sets (finite ranges). It says nothing about behaviour outside the training range, which limits a network's ability to learn general, scale-independent patterns.</p>
+            <p>A looped model applies one rule an input-dependent number of times, so it can learn a generative procedure that models the function globally and keeps working outside the training range (blue). With suitable encoding, decoding and timing, recurrent networks can compute any computable function (<a href="https://doi.org/10.1006/jcss.1995.1013">Siegelmann and Sontag, 1995</a>).</p>
           </div>
           <figure class="em-fig">
             <canvas data-viz="sine" role="img" aria-label="A sigmoid network trained on sin x fits the training range and diverges outside it; a looped model matches sin x everywhere"></canvas>
-            <figcaption>Red: a sigmoid network with two hidden layers of 32 units, trained on sin x for 0 ≤ x ≤ 4π. Blue: a looped model. Dashed: sin x.</figcaption>
+            <figcaption>Red: a feed-forward network. Blue: a looped model. Dashed: the target function sin x.</figcaption>
           </figure>
-          <p class="em-note">EM43 shows this on simple arithmetic. Trained only on inputs <span class="m"><i>x</i> ≤ 30</span>, with 70 parameters (140 bits), it learned <span class="m"><i>x</i> + 1</span>, <span class="m">2<i>x</i></span>, <span class="m">round(<i>x</i>/3)</span>, <span class="m"><i>x</i> mod 4</span> (a discrete sine: 0, 1, 2, 3, 0, …) and <span class="m"><i>x</i>⋅(1 + <i>x</i> mod 2)</span> (a discrete sine with growing amplitude), and computed them exactly on every input up to 1000, in every training run. <a href="research/emergent-models.html#em43">EM43 results in the article</a>.</p>
         </div>
 
         <h3 class="sub">Other substrates</h3>
         <div class="substrate-figs">
-          <figure><canvas data-viz="pulse" data-runs="1" role="img" aria-label="An impulse pair in the learned CEM1D lattice travelling left, time running downward"></canvas><figcaption><b>CEM1D.</b> Continuous-valued cells in one dimension. An impulse pair travels left under the learned rule. Balances CartPole for 735 ± 107 of 800 steps.</figcaption></figure>
-          <figure><canvas data-viz="cem2d" data-fields="c" role="img" aria-label="Learned initial state of the CEM2D fast activation field, with input and output cells outlined"></canvas><figcaption><b>CEM2D (Meta-Life).</b> A continuous 2D grid that steers an agent to food, away from poison, and adapts when the two swap.</figcaption></figure>
-          <figure><canvas data-viz="gol" data-xs="2,5,9" role="img" aria-label="Game of Life board running the learned x + 2 program for x = 2, 5 and 9"></canvas><figcaption><b>Game of Life.</b> Conway's rule is fixed; only two gliders are placed. Exact on x + k up to 200 after training on x ≤ 10.</figcaption></figure>
+          <figure><canvas data-viz="pulse" data-runs="1" role="img" aria-label="An impulse pair in the learned CEM1D lattice travelling left, time running downward"></canvas><figcaption><b>CEM1D.</b> A lattice of continuous-valued cells in one dimension that learned to balance CartPole. The figure shows a glider, an information-transport primitive that emerged from evolution.</figcaption></figure>
+          <figure><canvas data-viz="cem2d" data-fields="c" role="img" aria-label="Learned initial state of the CEM2D fast activation field, with input and output cells outlined"></canvas><figcaption><b>CEM2D (Meta-Life).</b> A continuous-valued 2D lattice, governed by a local rule with 35 parameters, that acts as a small brain for an agent navigating space. The agent catches food and avoids poison in a 2D environment.</figcaption></figure>
+          <figure><canvas data-viz="gol" data-xs="2,5,9" role="img" aria-label="Game of Life board running the learned x + 2 program for x = 2, 5 and 9"></canvas><figcaption><b>Game of Life.</b> Uses Conway's Game of Life rule and gliders to do simple arithmetic and to control CartPole.</figcaption></figure>
         </div>
         <div class="link-row em-links">
           <a href="research/emergent-models.html">Full article</a>
@@ -247,33 +251,38 @@
     <section class="section" id="research">
       <div class="wrap">
         <h2>Research</h2>
-        <p class="intro">Besides Emergent Models, we study how small rules, search and selection produce programs that generalise. Pinned articles describe each line of work; dated posts follow.</p>
-        <div class="pins">
-          <a class="pin" href="research/emergent-models.html" style="--accent:var(--c-em)">
-            <canvas data-viz="em43" data-task="mod4" data-x="70" role="img" aria-label="EM43 computing 70 mod 4"></canvas>
-            <span class="status pub">Published</span>
-            <h3>Emergent Models</h3>
-            <p>Machine-learning models that compute by running a simple dynamical system. The model, the latent-universality theorem, and experiments on EM43, the Game of Life and continuous lattices.</p>
-          </a>
-          <a class="pin" href="research/lu-machines.html" style="--accent:var(--c-lutm)">
-            <canvas data-viz="lutm" role="img" aria-label="LUTM-6 program head and data tape over time"></canvas>
-            <span class="status prog">In progress</span>
-            <h3>Latent-universal machines</h3>
-            <p>LUTM-1, LUTM-6 and LU-A: small machines whose rule and interface never change. Only the program differs between tasks, and we measure how hard programs are to find.</p>
-          </a>
-          <a class="pin" href="research/ncpu-em.html" style="--accent:var(--c-nca)">
-            <canvas data-viz="ncpu" data-model="research/ncpu-model.js" data-runs="reverse:11111100:reverse;increment:10110111:x + 1" data-show="28" role="img" aria-label="NCPU-EM-1D computing reverse and increment with one shared neural rule"></canvas>
-            <span class="status prog">In progress</span>
-            <h3>NCPU-EM</h3>
-            <p>Neural cellular automata with one shared rule and a learned program per task. Builds on NCPU by Zhechev and Walas.</p>
-          </a>
-        </div>
-        <ul class="items posts">
-          <li><span class="meta"><time datetime="2026-10-27">27 October 2026</time><span>Direction</span></span><a class="name" href="research/reasoning-models.html">Iteration and reasoning: looped transformers, adaptive computation time and Emergent Models</a><p class="desc">What looped and adaptive-time models have in common with Emergent Models, and four hypotheses we want to test.</p></li>
-          <li><span class="meta"><time datetime="2026-10-27">27 October 2026</time><span>Direction</span></span><a class="name" href="research/parallel-hardware.html">Local rules on parallel hardware</a><p class="desc">Search on GPUs, cellular hardware for arithmetic, and the limit that locality puts on latency.</p></li>
-          <li><span class="meta"><time datetime="2026-10-26">26 October 2026</time><span>Note</span></span><a class="name" href="research/emergent-models-what-the-paper-shows.html">What the Emergent Models paper shows, and what it does not</a><p class="desc">The claims, the evidence behind each, and what remains open.</p></li>
+        <p class="intro">Besides Emergent Models, we study how small rules, search and selection produce programs that generalise. Pinned articles describe each line of work; posts follow, newest first.</p>
+        <!-- Every post, pinned first, then newest first. Rows after the 10th are hidden; "All research" opens the full blog. -->
+        <ul class="research-rows">
+          <li><a class="rr" href="research/emergent-models.html">
+            <span class="rr-text"><span class="rr-meta"><span class="status pub">Published</span><span>Pinned</span></span><span class="rr-title">Emergent Models: an introduction</span><span class="rr-desc">Machine-learning models that compute by running a simple dynamical system. The theory behind them and the first experiments.</span></span>
+            <span class="rr-thumb" aria-hidden="true"><canvas data-viz="em43" data-task="mod4" data-x="70"></canvas></span>
+          </a></li>
+          <li><a class="rr" href="research/lu-machines.html">
+            <span class="rr-text"><span class="rr-meta"><span class="status prog">In progress</span><span>Pinned</span></span><span class="rr-title">Latent-universal machines</span><span class="rr-desc">Looking for a physics that hosts general, evolvable computation: a fixed rule and a fixed way to encode and decode data, so that any function can in principle be learned by searching only over the initial state (the program).</span></span>
+            <span class="rr-thumb" aria-hidden="true"><canvas data-viz="lutm"></canvas></span>
+          </a></li>
+          <li><a class="rr" href="research/ncpu-em.html">
+            <span class="rr-text"><span class="rr-meta"><span class="status prog">In progress</span><span>Pinned</span></span><span class="rr-title">NCPU-EM</span><span class="rr-desc">Towards robust latent universality in continuous systems, through neural cellular automata. Can one local neural network host a fixed mechanism, so that any computable binary function is obtained by changing only the initial state?</span></span>
+            <span class="rr-thumb" aria-hidden="true"><canvas data-viz="ncpu" data-model="research/ncpu-model.js" data-runs="reverse:11111100:reverse" data-show="28"></canvas></span>
+          </a></li>
+          <li><a class="rr" href="research/glossary.html">
+            <span class="rr-text"><span class="rr-meta"><time datetime="2026-12-16">16 December 2026</time><span>Reference</span></span><span class="rr-title">Glossary</span><span class="rr-desc">Short definitions of the terms used on this site.</span></span>
+          </a></li>
+          <li><a class="rr" href="research/reasoning-models.html">
+            <span class="rr-text"><span class="rr-meta"><time datetime="2026-10-27">27 October 2026</time><span>Direction</span></span><span class="rr-title">Iteration and reasoning: looped transformers, adaptive computation time and Emergent Models</span><span class="rr-desc">What looped and adaptive-time models have in common with Emergent Models, and four hypotheses we want to test.</span></span>
+          </a></li>
+          <li><a class="rr" href="research/parallel-hardware.html">
+            <span class="rr-text"><span class="rr-meta"><time datetime="2026-10-27">27 October 2026</time><span>Direction</span></span><span class="rr-title">Local rules on parallel hardware</span><span class="rr-desc">Search on GPUs, cellular hardware for arithmetic, and the limit that locality puts on latency.</span></span>
+          </a></li>
+          <li><a class="rr" href="research/emergent-models-what-the-paper-shows.html">
+            <span class="rr-text"><span class="rr-meta"><time datetime="2026-10-26">26 October 2026</time><span>Note</span></span><span class="rr-title">What the Emergent Models paper shows, and what it does not</span><span class="rr-desc">The claims, the evidence behind each, and what remains open.</span></span>
+          </a></li>
+          <li><a class="rr" href="research/applied-research.html">
+            <span class="rr-text"><span class="rr-meta"><time datetime="2026-10-26">26 October 2026</time><span>Collaboration</span></span><span class="rr-title">Applied research</span><span class="rr-desc">Joint projects where small iterated models, program search or evolutionary optimisation fit the problem.</span></span>
+          </a></li>
         </ul>
-        <p class="more"><a href="research/">All research</a><a href="research/glossary.html">Glossary</a><a href="research/applied-research.html">Applied research and collaborations</a></p>
+        <p class="more"><a class="section-link" href="research/">All research →</a></p>
       </div>
     </section>
 
@@ -286,7 +295,6 @@
             <div>
               <p class="pub-title"><a href="https://doi.org/10.1162/ISAL.a.953">Emergent Models: Machine Learning from Cellular Automata</a></p>
               <p class="pub-authors">Giacomo Bocchese, Nicola Giacobbo, Etienne Guichard, James Wiles, Akshaj Devireddy</p>
-              <p class="pub-note">Conference paper presenting Emergent Models and the EM43 results. International Conference on Artificial Life, Waterloo, Canada; session “The Distributed Maple Leaves”.</p>
               <div class="pub-links">
                 <a href="https://doi.org/10.1162/ISAL.a.953">doi:10.1162/ISAL.a.953</a>
                 <details class="bib"><summary>BibTeX</summary>
@@ -309,7 +317,6 @@
             <div>
               <p class="pub-title"><a href="https://arxiv.org/abs/2608.14019">Emergent Models: Intelligence from Tiny Substrates</a></p>
               <p class="pub-authors">Giacomo Bocchese, Nicola Giacobbo, Etienne Guichard, James Wiles, Akshaj Devireddy</p>
-              <p class="pub-note">Full framework; latent-universality theorem with proof sketch; experiments on EM43, Game of Life, continuous lattices (CEM1D, CEM2D) for arithmetic, CartPole and an adaptive foraging task; stated limitations. <a href="research/emergent-models.html">Summary on this site</a>.</p>
               <div class="pub-links">
                 <a href="https://arxiv.org/abs/2608.14019">abstract</a>
                 <a href="https://arxiv.org/pdf/2608.14019">pdf</a>
@@ -339,15 +346,14 @@
         <h2>Code and demos</h2>
         <p class="intro">All code is public. Demos run in the browser.</p>
         <ul class="items">
+          <li><span class="name">Emergent Models paper</span><p class="desc">All the paper's experiments, with code and demos, on one page.</p><span class="links"><a href="https://emergentcomputing.github.io/em-paper/">experiments</a></span></li>
           <li><span class="name">EM43</span><p class="desc">1D cellular automaton with 4 states that learns integer functions.</p><span class="links"><a href="https://github.com/EmergentComputing/exp-em43">code</a><a href="https://emergentcomputing.github.io/em43demo/">demo</a></span></li>
-          <li><span class="name">GoL-EM</span><p class="desc">Game of Life with a fixed rule: arithmetic and CartPole.</p><span class="links"><a href="https://github.com/EmergentComputing/em-exp-gol-cem1d">code</a><a href="https://emergentcomputing.github.io/gol-arithm-demo/">arithmetic demo</a><a href="https://emergentcomputing.github.io/gol-cp-demo/">CartPole demo</a></span></li>
+          <li><span class="name">GoL-EM</span><p class="desc">The Game of Life doing arithmetic and balancing CartPole.</p><span class="links"><a href="https://github.com/EmergentComputing/em-exp-gol-cem1d">code</a><a href="https://emergentcomputing.github.io/gol-arithm-demo/">arithmetic demo</a><a href="https://emergentcomputing.github.io/gol-cp-demo/">CartPole demo</a></span></li>
           <li><span class="name">CEM1D</span><p class="desc">Continuous 1D automaton that balances CartPole.</p><span class="links"><a href="https://github.com/EmergentComputing/em-exp-gol-cem1d">code</a><a href="https://emergentcomputing.github.io/cem1d-demo/">demo</a></span></li>
-          <li><span class="name">CEM2D (Meta-Life)</span><p class="desc">Continuous 2D grid that forages food and avoids poison.</p><span class="links"><a href="https://emergentcomputing.github.io/metalife-demo/">demo</a></span></li>
-          <li><span class="name">LUTM-1</span><p class="desc">One-tape Turing machine with 150 states and 16 symbols; simulators and search.</p><span class="links"><a href="https://github.com/EmergentComputing/LUTM-1">code</a></span></li>
-          <li><span class="name">LUTM-6</span><p class="desc">Two-tape machine with 9 states and a read-only program tape.</p><span class="links"><a href="https://github.com/EmergentComputing/LUTM-6">code</a></span></li>
-          <li><span class="name">LUTM-6 and LU-A simulators</span><p class="desc">Step-through simulators that run in the browser.</p><span class="links"><a href="https://github.com/BoccheseGiacomo/lu-sim">code</a><a href="https://bocchesegiacomo.github.io/lu-sim/">demo</a></span></li>
+          <li><span class="name">CEM2D (Meta-Life)</span><p class="desc">Continuous 2D lattice that steers an agent to catch food and avoid poison.</p><span class="links"><a href="https://emergentcomputing.github.io/metalife-demo/">demo</a></span></li>
+          <li><span class="name">LUTM-1</span><p class="desc">One-tape Turing machine, a candidate for latent universality. Programs for arithmetic tasks are trained with a genetic algorithm.</p><span class="links"><a href="https://github.com/EmergentComputing/LUTM-1">code</a></span></li>
+          <li><span class="name">LUTM-6</span><p class="desc">Two-tape machine with 9 states and a read-only program tape, a more efficient candidate for latent universality. The simulator also runs LU-A.</p><span class="links"><a href="https://github.com/EmergentComputing/LUTM-6">code</a><a href="https://bocchesegiacomo.github.io/lu-sim/">demo</a></span></li>
           <li><span class="name">NCPU-EM-1D</span><p class="desc">1D neural cellular automaton: one rule, a learned program per task.</p><span class="links"><a href="https://github.com/BoccheseGiacomo/ncpu-em-1d">code</a><a href="https://bocchesegiacomo.github.io/ncpu-em-1d-demo/">demo</a></span></li>
-          <li><span class="name">NCPU-EM-2D and variants</span><p class="desc">2D neural cellular automata with program tiles.</p><span class="links"><a href="https://github.com/BoccheseGiacomo/ncpu-em-2d">ncpu-em-2d</a><a href="https://github.com/BoccheseGiacomo/ncpu-computer">ncpu-computer</a><a href="https://github.com/BoccheseGiacomo/ncpu-simplified">ncpu-simplified</a></span></li>
         </ul>
       </div>
     </section>
@@ -364,7 +370,7 @@
               <p class="role">Founder; also at the Wolfram Institute</p>
               <p class="bio">Machine-learning researcher. Emergent Models, latent-universal machines, evolutionary search.</p>
               <ul class="person-links">
-                <li><a href="https://github.com/BoccheseGiacomo">GitHub</a></li>
+                <li><a href="https://github.com/BoccheseGiacomo">GitHub</a></li><li><a href="https://www.linkedin.com/in/giacomo-bocchese-44a45a257/">LinkedIn</a></li>
               </ul>
             </div>
           </article>

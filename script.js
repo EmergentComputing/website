@@ -328,7 +328,7 @@
       const R = run.steps + 1, tIn = 1.4, tRun = 4.6, tHold = 3.6, cyc = tIn + 0.8 + tRun + tHold, u = t % cyc;
       const { ctx, w, h } = VZ.fit(cv);
       ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h);
-      const lm = w < 500 ? 28 : 46, rm = w < 500 ? 58 : 78, top = 52, bot = 52;
+      const lm = w < 500 ? 40 : 46, rm = w < 500 ? 72 : 80, top = 52, bot = 52;
       const cell = Math.min((w - lm - rm) / run.cols, (h - top - bot) / R), ox = lm + (w - lm - rm - run.cols * cell) / 2;
       const cx = (j) => ox + j * cell, xOrg = cx(run.x0), xIn = cx(run.x0 + run.x) + cell / 2;
       const rows = u < tIn + 0.8 ? 0 : Math.min(R - 1, Math.floor(((u - tIn - 0.8) / tRun) * R));
@@ -347,7 +347,12 @@
       if (rows > 0) {
         const ax = ox + run.cols * cell + 18, yb = top + (rows + 0.5) * cell;
         arrow(ctx, ax, top + cell / 2, ax, Math.max(yb, top + cell * 1.5), c.ink3, 1.2);
-        text(ctx, rows >= R - 1 ? `halt, ${run.steps} steps` : `${rows} steps`, ax + 8, Math.max(yb, top + cell * 1.5), c.ink2, "left", undefined, Math.max(30, w - ax - 6));
+        // Two short lines so the label fits in the right margin at every width.
+        const ly = Math.max(yb, top + cell * 1.5), lw = Math.max(30, w - ax - 10);
+        ctx.font = `11px ${MONO}`;
+        const lf = `${Math.min(11, (11 * lw) / ctx.measureText(`${run.steps} steps`).width).toFixed(1)}px ${MONO}`;
+        if (rows >= R - 1) { text(ctx, "halt", ax + 8, ly - 6, c.ink2, "left", lf); text(ctx, `${run.steps} steps`, ax + 8, ly + 8, c.ink2, "left", lf); }
+        else text(ctx, `${rows} steps`, ax + 8, ly, c.ink2, "left", lf);
       }
       let phase = u < tIn + 0.8 ? 1 : rows < R - 1 ? 2 : 3;
       if (rows >= R - 1) {
@@ -513,10 +518,8 @@
 
     function readout() {
       const task = VZ.EM43[run.key], done = k >= run.steps;
-      const range = run.x > 30 ? "outside the training range (x ≤ 30)" : "inside the training range";
-      out.innerHTML = `<span class="readout-line">step <b>${k}</b> / ${run.steps}, ` +
-        (done ? `output <b>${run.y}</b> <span class="${run.ok ? "ok" : "bad"}">${run.ok ? "✓" : "✗"}</span> (${task.label} = ${task.f(run.x)})` : "running…") +
-        `, ${range}</span>`;
+      out.innerHTML = `<span class="readout-line">step <b>${k}</b> / ${run.steps}` +
+        (done ? `, output <b>${run.y}</b> <span class="${run.ok ? "ok" : "bad"}">${run.ok ? "✓" : `✗ expected ${task.f(run.x)}`}</span>` : "") + `</span>`;
     }
 
     function draw() {
@@ -585,8 +588,7 @@
       drawEM43(ctx, run, { x: 10, y: 10, w: w - 20, h: h - 20 }, c);
       const task = VZ.EM43[run.key];
       out.innerHTML = `${task.label} at x = ${run.x} → ${run.y ?? "no output"} ` +
-        `<span class="${run.ok ? "ok" : "bad"}">${run.ok ? "✓ correct" : `✗ expected ${task.f(run.x)}`}</span>, ${run.steps} steps, ` +
-        (run.x > 30 ? "outside the training range" : "inside the training range");
+        `<span class="${run.ok ? "ok" : "bad"}">${run.ok ? "✓" : `✗ expected ${task.f(run.x)}`}</span>, ${run.steps} steps`;
     };
     sel.addEventListener("change", () => { compute(); draw(); });
     inp.addEventListener("change", () => { compute(); draw(); });
