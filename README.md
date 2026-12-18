@@ -86,4 +86,7 @@ and in figures. All tokens are defined twice in `style.css` (light, then `html[d
 `_headers` sets the security headers and a Content-Security-Policy. The policy allows one inline script, the
 colour-mode snippet at the top of every page, by its SHA-256 hash. If that snippet changes, recompute the hash
 (`sha256` of the script text, base64) and update `_headers`, or the page loses its saved colour mode.
+Analytics: none yet. Netlify Analytics needs no change. A script-based tool (Plausible, Cloudflare Web Analytics,
+GoatCounter) needs its script domain added to `script-src` and its collection endpoint to `connect-src` in `_headers`.
+The footer says "No cookies."; drop that if the tool sets cookies.
 Icons: `favicon.ico`, `images/favicon-32.png`, `images/apple-touch-icon.png`; the header logo is `images/logo-64.png`.
